@@ -147,6 +147,31 @@ nav.toc a{border:1px solid var(--line);border-radius:999px;padding:7px 13px;text
 .skip:focus{left:8px;top:8px}
 .error{color:#ffb3b3;font-weight:700;min-height:1.2em}
 button[disabled]{opacity:.6;cursor:wait}
+
+/* ---- Catalog expansion / clothes / payment rails ---- */
+.room{--accent:#e8c476}
+.obj{position:absolute;z-index:2;display:none;text-align:center;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
+.obj.on{display:block}
+.obj svg{width:54px;height:54px;display:block;margin:0 auto}
+.obj span{display:block;font-size:.66rem;color:var(--ink);text-shadow:0 1px 4px #000}
+#obj-teddy{left:4%;bottom:88px}#obj-lamp{right:4%;bottom:96px}#obj-rug{left:50%;bottom:6px;transform:translateX(-50%)}
+#obj-rug svg{width:190px;height:34px}#obj-mobile2{left:38%;top:6px}#obj-chair{right:16%;bottom:22px}
+#obj-shelf{left:3%;top:118px}#obj-plant{right:3%;top:150px}#obj-projector{left:16%;bottom:20px}
+#pattern-layer{position:absolute;inset:0;pointer-events:none;opacity:.5;z-index:1}
+#pattern-layer.pat-dots{background-image:radial-gradient(circle,rgba(255,255,255,.55) 2px,transparent 3px);background-size:34px 34px}
+#pattern-layer.pat-stars{background-image:radial-gradient(circle,var(--accent) 1.6px,transparent 2.6px),radial-gradient(circle,rgba(255,255,255,.6) 1px,transparent 2px);background-size:46px 46px,30px 30px;background-position:0 0,14px 18px}
+#pattern-layer.pat-hearts{background-image:radial-gradient(circle at 50% 35%,var(--accent) 3px,transparent 4px);background-size:40px 40px}
+#pattern-layer.pat-waves{background-image:repeating-radial-gradient(circle at 50% 120%,transparent 0 16px,rgba(255,255,255,.28) 16px 18px);background-size:52px 26px}
+#pattern-layer.pat-grid{background-image:linear-gradient(rgba(255,255,255,.18) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.18) 1px,transparent 1px);background-size:30px 30px}
+.room .crib{border-color:var(--accent)}
+.swatch{width:20px;height:20px;border-radius:50%;display:inline-block;vertical-align:-5px;margin-right:6px;border:2px solid rgba(255,255,255,.5)}
+.clothes{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:18px}
+.cloth-art{height:120px;border-radius:14px;display:grid;place-items:center;margin-bottom:12px}
+.cloth-art svg{width:92px;height:92px}
+.gcv{color:var(--gold2);font-weight:800}
+.rails{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:16px}
+.rail{border:1px solid var(--line);border-radius:var(--radius);padding:16px;background:rgba(255,255,255,.04)}
+.rail h4{margin:0 0 6px;color:var(--gold2)}
 </style>
 </head>
 <body>
@@ -244,6 +269,15 @@ button[disabled]{opacity:.6;cursor:wait}
       <div class="toy" id="toy-blocks"><span class="glyph">A B π</span><span data-i18n="toy_blocks">Blocks</span></div>
       <div class="toy" id="toy-heart"><span class="glyph">♥</span><span data-i18n="toy_heart">Heart pillow</span></div>
       <div class="toy" id="toy-moon"><span class="glyph">☾</span><span data-i18n="toy_moon">Moon plush</span></div>
+      <div id="pattern-layer" aria-hidden="true"></div>
+      <div class="obj" id="obj-teddy"><svg viewBox="0 0 64 64" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="14" r="7"/><circle cx="46" cy="14" r="7"/><circle cx="32" cy="24" r="13"/><ellipse cx="32" cy="47" rx="14" ry="12"/><circle cx="27" cy="22" r="1.6" fill="var(--accent)"/><circle cx="37" cy="22" r="1.6" fill="var(--accent)"/></svg><span data-i18n="obj_teddy">Teddy bear</span></div>
+      <div class="obj" id="obj-lamp"><svg viewBox="0 0 64 64" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 28 L32 10 L44 28 Z"/><path d="M32 28 V50"/><path d="M20 56 H44"/><circle cx="32" cy="24" r="4" fill="var(--accent)"/></svg><span data-i18n="obj_lamp">Moon lamp</span></div>
+      <div class="obj" id="obj-rug"><svg viewBox="0 0 64 64" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="32" cy="34" rx="28" ry="12"/><ellipse cx="32" cy="34" rx="17" ry="6"/></svg><span data-i18n="obj_rug">Cloud rug</span></div>
+      <div class="obj" id="obj-mobile2"><svg viewBox="0 0 64 64" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 4 V16 M14 16 H50 M14 16 V26 M32 16 V30 M50 16 V26"/><path d="M14 26 l2 5 5 1 -4 3 1 5 -4-3 -4 3 1-5 -4-3 5-1Z"/><circle cx="32" cy="38" r="6"/><path d="M50 26 l2 5 5 1 -4 3 1 5 -4-3 -4 3 1-5 -4-3 5-1Z"/></svg><span data-i18n="obj_mobile">Star mobile</span></div>
+      <div class="obj" id="obj-chair"><svg viewBox="0 0 64 64" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 8 V34 M24 20 H42 M42 20 V38 M24 34 H46 L42 48 M28 34 L26 48"/><path d="M14 56 Q32 62 52 54"/></svg><span data-i18n="obj_chair">Rocking chair</span></div>
+      <div class="obj" id="obj-shelf"><svg viewBox="0 0 64 64" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 24 H56 M8 44 H56 M14 24 V12 H24 V24 M34 24 V16 H46 V24 M16 44 V34 H28 V44 M40 44 V36 H50 V44"/></svg><span data-i18n="obj_shelf">Memory shelf</span></div>
+      <div class="obj" id="obj-plant"><svg viewBox="0 0 64 64" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 40 H42 L39 58 H25 Z"/><path d="M32 40 C32 28 24 24 16 24 C18 34 24 38 32 40 C32 28 40 22 48 22 C46 33 40 38 32 40"/></svg><span data-i18n="obj_plant">Heaven plant</span></div>
+      <div class="obj" id="obj-projector"><svg viewBox="0 0 64 64" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="18" y="34" width="28" height="20" rx="6"/><circle cx="32" cy="44" r="6"/><path d="M32 34 L18 12 M32 34 L32 8 M32 34 L47 13"/><path d="M18 8 l1 3 3 1 -3 1 -1 3 -1-3 -3-1 3-1Z M47 8 l1 3 3 1 -3 1 -1 3 -1-3 -3-1 3-1Z"/></svg><span data-i18n="obj_projector">Star projector</span></div>
       <div class="crib" id="room-crib"></div>
     </div>
     <p class="note" id="builder-note" aria-live="polite" data-i18n="builder_note">Preview saved on this device. Purchases come with Pi payments; nothing is charged.</p>
@@ -278,6 +312,39 @@ button[disabled]{opacity:.6;cursor:wait}
         <button type="button" class="chip" data-toy="toy-heart" aria-pressed="false" data-i18n="toy_heart">Heart pillow</button>
         <button type="button" class="chip" data-toy="toy-mobile" data-tier="premium" aria-pressed="false"><span data-i18n="toy_mobile">Pi mobile</span> <span class="badge soft">Premium</span></button>
       </div>
+
+      <h3 data-i18n="objects_h">Room objects</h3>
+      <div class="chips" id="obj-chips">
+        <button type="button" class="chip" data-obj="obj-teddy" aria-pressed="false" data-i18n="obj_teddy">Teddy bear</button>
+        <button type="button" class="chip" data-obj="obj-lamp" aria-pressed="false" data-i18n="obj_lamp">Moon lamp</button>
+        <button type="button" class="chip" data-obj="obj-rug" aria-pressed="false" data-i18n="obj_rug">Cloud rug</button>
+        <button type="button" class="chip" data-obj="obj-mobile2" data-tier="basic" aria-pressed="false"><span data-i18n="obj_mobile">Star mobile</span> <span class="badge soft">Basic</span></button>
+        <button type="button" class="chip" data-obj="obj-chair" data-tier="basic" aria-pressed="false"><span data-i18n="obj_chair">Rocking chair</span> <span class="badge soft">Basic</span></button>
+        <button type="button" class="chip" data-obj="obj-shelf" data-tier="super" aria-pressed="false"><span data-i18n="obj_shelf">Memory shelf</span> <span class="badge soft">Super</span></button>
+        <button type="button" class="chip" data-obj="obj-plant" data-tier="super" aria-pressed="false"><span data-i18n="obj_plant">Heaven plant</span> <span class="badge soft">Super</span></button>
+        <button type="button" class="chip" data-obj="obj-projector" data-tier="forever" aria-pressed="false"><span data-i18n="obj_projector">Star projector</span> <span class="badge soft">Forever</span></button>
+      </div>
+      <h3 data-i18n="colors_h">Room colors</h3>
+      <div class="chips" id="color-chips">
+        <button type="button" class="chip" data-accent="#e8c476" aria-pressed="true"><span class="swatch" style="background:#e8c476"></span><span data-i18n="color_gold">Soft gold</span></button>
+        <button type="button" class="chip" data-accent="#e8b7c8" aria-pressed="false"><span class="swatch" style="background:#e8b7c8"></span><span data-i18n="color_girl">Girl rose</span></button>
+        <button type="button" class="chip" data-accent="#9db8d9" aria-pressed="false"><span class="swatch" style="background:#9db8d9"></span><span data-i18n="color_boy">Boy blue</span></button>
+        <button type="button" class="chip" data-accent="#cfc8b8" aria-pressed="false"><span class="swatch" style="background:#cfc8b8"></span><span data-i18n="color_neutral">Neutral stone</span></button>
+        <button type="button" class="chip" data-accent="#b7c9b0" aria-pressed="false"><span class="swatch" style="background:#b7c9b0"></span><span data-i18n="color_sage">Sage</span></button>
+        <button type="button" class="chip" data-accent="#c9b8dd" aria-pressed="false"><span class="swatch" style="background:#c9b8dd"></span><span data-i18n="color_lav">Lavender</span></button>
+      </div>
+      <h3 data-i18n="patterns_h">Wallpaper patterns</h3>
+      <div class="chips" id="pattern-chips">
+        <button type="button" class="chip" data-pattern="" aria-pressed="true" data-i18n="pat_none">None</button>
+        <button type="button" class="chip" data-pattern="pat-dots" aria-pressed="false" data-i18n="pat_dots">Dots</button>
+        <button type="button" class="chip" data-pattern="pat-stars" aria-pressed="false" data-i18n="pat_stars">Stars</button>
+        <button type="button" class="chip" data-pattern="pat-hearts" data-tier="basic" aria-pressed="false"><span data-i18n="pat_hearts">Hearts</span> <span class="badge soft">Basic</span></button>
+        <button type="button" class="chip" data-pattern="pat-waves" data-tier="super" aria-pressed="false"><span data-i18n="pat_waves">Waves</span> <span class="badge soft">Super</span></button>
+        <button type="button" class="chip" data-pattern="pat-grid" data-tier="forever" aria-pressed="false"><span data-i18n="pat_grid">Forms grid</span> <span class="badge soft">Forever</span></button>
+      </div>
+      <p class="small"><span class="gcv" data-i18n="gcv_catalog">In-app items pay in Pi at GCV pricing (1π = $314,159) — coming with the Mainnet wallet.</span>
+      <span data-i18n="gcv_note">GCV value pricing — Pi payments coming with Mainnet wallet; market price differs.</span></p>
+      <p><a class="btn btn-gold" href="https://babypii.myshopify.com" target="_blank" rel="noopener" data-i18n="shop_btn2">Shop physical merch — BABYPI10</a></p>
       <p class="small" data-i18n="frames_note">Photos and videos you put in frames stay on your device — they are previewed in this browser only, never uploaded or stored. Full walk-in AR, where you touch objects and pick frames off the wall, is coming with Premium and Super Premium.</p>
     </div>
     <input type="file" id="frame-file" accept="image/*" hidden>
@@ -359,6 +426,30 @@ button[disabled]{opacity:.6;cursor:wait}
       <p class="small"><strong>BABYPI10</strong> · <span data-i18n="pay_pi">Pay with Pi — coming soon</span></p>
       <a class="btn btn-gold" href="https://babypii.myshopify.com" target="_blank" rel="noopener" data-i18n="shop_btn">Visit the shop</a>
     </div>
+
+    <h3 data-i18n="clothes_h" style="margin-top:26px">Baby clothes</h3>
+    <p class="lede" data-i18n="clothes_p">Muted, basic, modern styles for girls, boys, and neutral matching sets. No big logo on clothes — just a small round badge at the bottom hem on some designs.</p>
+    <div class="clothes">
+      <article class="card"><div class="cloth-art" style="background:linear-gradient(160deg,#4a3a4a,#2c2438)"><svg viewBox="0 0 64 64" fill="#e8b7c8" stroke="rgba(255,255,255,.65)" stroke-width="2" aria-hidden="true"><path d="M22 10 Q32 18 42 10 L54 20 L46 30 L46 54 L18 54 L18 30 L10 20 Z"/><circle cx="40" cy="48" r="3.2" fill="#e8c476" stroke="none"/></svg></div>
+        <h4 data-i18n="cloth_girl">Girl styles</h4><p class="small" data-i18n="cloth_girl_p">Soft rose and stone onesies and sets, quiet and modern.</p>
+        <p><span class="badge soft" data-i18n="preview_badge">Preview</span></p>
+        <a class="btn btn-gold" href="https://babypii.myshopify.com" target="_blank" rel="noopener" data-i18n="shop_btn3">Shop in Shopify — BABYPI10</a></article>
+      <article class="card"><div class="cloth-art" style="background:linear-gradient(160deg,#33415e,#222b42)"><svg viewBox="0 0 64 64" fill="#9db8d9" stroke="rgba(255,255,255,.65)" stroke-width="2" aria-hidden="true"><path d="M22 10 Q32 18 42 10 L54 20 L46 30 L46 54 L18 54 L18 30 L10 20 Z"/><circle cx="40" cy="48" r="3.2" fill="#e8c476" stroke="none"/></svg></div>
+        <h4 data-i18n="cloth_boy">Boy styles</h4><p class="small" data-i18n="cloth_boy_p">Muted blue and sage onesies and sets, basic and clean.</p>
+        <p><span class="badge soft" data-i18n="preview_badge2">Preview</span></p>
+        <a class="btn btn-gold" href="https://babypii.myshopify.com" target="_blank" rel="noopener" data-i18n="shop_btn4">Shop in Shopify — BABYPI10</a></article>
+      <article class="card"><div class="cloth-art" style="background:linear-gradient(160deg,#454036,#2e2a22)"><svg viewBox="0 0 64 64" fill="#cfc8b8" stroke="rgba(255,255,255,.65)" stroke-width="2" aria-hidden="true"><path d="M22 10 Q32 18 42 10 L54 20 L46 30 L46 54 L18 54 L18 30 L10 20 Z"/><circle cx="40" cy="48" r="3.2" fill="#e8c476" stroke="none"/></svg></div>
+        <h4 data-i18n="cloth_neutral">Neutral matching sets</h4><p class="small" data-i18n="cloth_neutral_p">Matching family sets — men's, women's, and children's in the same muted tones.</p>
+        <p><span class="badge soft" data-i18n="preview_badge3">Preview</span></p>
+        <a class="btn btn-gold" href="https://babypii.myshopify.com" target="_blank" rel="noopener" data-i18n="shop_btn5">Shop in Shopify — BABYPI10</a></article>
+    </div>
+    <div class="rails" aria-label="How payment works">
+      <div class="rail"><h4 data-i18n="rail_pi_h">In the app: pay in Pi</h4>
+        <p class="small" data-i18n="rail_pi_p">Room items, tiers, and unlocks inside BabyPi pay in Pi at GCV pricing (1π = $314,159), coming with the Mainnet wallet. GCV value pricing — market price differs.</p></div>
+      <div class="rail"><h4 data-i18n="rail_shop_h">Physical merch: Shopify</h4>
+        <p class="small" data-i18n="rail_shop_p">T-shirts, clothes, and anything physical are sold in the Shopify store. You pay in USD or your country's currency there, and Lee receives it through Shopify/Stripe. Use BABYPI10 for 10% off.</p>
+        <a class="btn btn-gold" href="https://babypii.myshopify.com" target="_blank" rel="noopener" data-i18n="shop_btn6">Open the shop</a></div>
+    </div>
   </section>
 
   <!-- Tiers / Premium -->
@@ -387,6 +478,7 @@ button[disabled]{opacity:.6;cursor:wait}
           <button type="button" id="pay-pi" aria-pressed="false">Pi</button>
         </div>
         <p class="price">$3.14<span class="small" data-i18n="per_month"> / month</span></p>
+        <p class="gcv" data-i18n="gcv_basic">≈ 0.00001π at GCV (1π = $314,159)</p>
         <p class="small" id="premium-note" data-i18n="prem_note_card">Preview only — payments are not live yet. Nothing will be charged.</p>
         <button type="button" id="premium-btn" data-i18n="prem_btn">Basic — coming soon</button>
       </article>
@@ -399,6 +491,7 @@ button[disabled]{opacity:.6;cursor:wait}
           <li data-i18n="super_4">Super styles, cribs, and wallpaper — and more the longer you stay</li>
         </ul>
         <p class="price">$314</p>
+        <p class="gcv" data-i18n="gcv_super">≈ 0.001π at GCV (1π = $314,159)</p>
         <p class="small" data-i18n="super_note">Preview only — payments are not live yet, nothing will be charged.</p>
       </article>
       <article class="card tier">
@@ -413,6 +506,8 @@ button[disabled]{opacity:.6;cursor:wait}
         <p class="small">Preview only — nothing will be charged.</p>
       </article>
     </div>
+    <p class="note" data-i18n="gcv_tiers_note">GCV value pricing — Pi payments coming with Mainnet wallet; market price differs. Physical merch is separate: shop clothes and T-shirts in Shopify and pay USD or your country's currency.</p>
+    <p><a class="btn btn-gold" href="https://babypii.myshopify.com" target="_blank" rel="noopener" data-i18n="shop_btn7">Shop physical merch — BABYPI10</a></p>
   </section>
 
   <!-- Convert concept -->
@@ -436,6 +531,7 @@ button[disabled]{opacity:.6;cursor:wait}
   <p class="small"><span data-i18n="foot3">New to Pi? Join with invitation code</span> <strong>Lowkey2317</strong> · <a href="https://minepi.com/Lowkey2317" target="_blank" rel="noopener">minepi.com/Lowkey2317</a></p>
   <p class="small"><a href="https://babypiy9768.pinet.com">babypiy9768.pinet.com</a> · #PiNetwork #BabyPi</p>
   <p class="small"><a href="/terms.html">Terms of Service</a> · <a href="/privacy.html">Privacy Policy</a> · Contact: BabyPi Facebook Page</p>
+<p><a class="btn btn-gold" href="https://babypii.myshopify.com" target="_blank" rel="noopener" data-i18n="shop_btn8">Shop BabyPi merch — BABYPI10</a></p>
 </footer>
 
 <script>
@@ -514,6 +610,22 @@ var ES={
   super_1:"Cielo completo en AR: todo el cuarto y el cielo",super_2:"Anclaje permanente de tu eslabón en Pi",
   super_3:"Luces de aniversario, cada año",super_4:"Estilos, cunas y papel tapiz Super, y más mientras más tiempo te quedes",
   coming_soon:"Próximamente",super_note:"Solo vista previa: aún sin precio, no se cobrará nada.",
+
+  objects_h:"Objetos del cuarto",obj_teddy:"Osito de peluche",obj_lamp:"Lámpara luna",obj_rug:"Alfombra nube",obj_mobile:"Móvil de estrellas",obj_chair:"Mecedora",obj_shelf:"Repisa de recuerdos",obj_plant:"Planta del cielo",obj_projector:"Proyector de estrellas",
+  colors_h:"Colores del cuarto",color_gold:"Dorado suave",color_girl:"Rosa niña",color_boy:"Azul niño",color_neutral:"Piedra neutral",color_sage:"Salvia",color_lav:"Lavanda",
+  patterns_h:"Patrones de papel tapiz",pat_none:"Ninguno",pat_dots:"Puntos",pat_stars:"Estrellas",pat_hearts:"Corazones",pat_waves:"Olas",pat_grid:"Formas",
+  gcv_catalog:"Los artículos en la app se pagan en Pi a precio GCV (1π = $314,159), viene con la billetera Mainnet.",
+  gcv_note:"Precio de valor GCV: pagos Pi vienen con la billetera Mainnet; el precio de mercado es diferente.",
+  shop_btn2:"Comprar mercancía física — BABYPI10",shop_btn3:"Comprar en Shopify — BABYPI10",shop_btn4:"Comprar en Shopify — BABYPI10",shop_btn5:"Comprar en Shopify — BABYPI10",shop_btn6:"Abrir la tienda",shop_btn7:"Comprar mercancía física — BABYPI10",shop_btn8:"Comprar mercancía BabyPi — BABYPI10",
+  clothes_h:"Ropa de bebé",clothes_p:"Estilos suaves, básicos y modernos para niñas, niños y conjuntos neutros combinados. Sin logo grande en la ropa: solo una pequeña insignia redonda en el borde inferior en algunos diseños.",
+  cloth_girl:"Estilos para niña",cloth_girl_p:"Mamelucos y conjuntos en rosa suave y piedra, tranquilos y modernos.",
+  cloth_boy:"Estilos para niño",cloth_boy_p:"Mamelucos y conjuntos en azul suave y salvia, básicos y limpios.",
+  cloth_neutral:"Conjuntos neutros combinados",cloth_neutral_p:"Conjuntos familiares combinados: hombres, mujeres y niños en los mismos tonos suaves.",
+  preview_badge:"Vista previa",preview_badge2:"Vista previa",preview_badge3:"Vista previa",
+  rail_pi_h:"En la app: paga en Pi",rail_pi_p:"Los objetos del cuarto, planes y desbloqueos dentro de BabyPi se pagan en Pi a precio GCV (1π = $314,159), viene con la billetera Mainnet. Precio de valor GCV: el precio de mercado es diferente.",
+  rail_shop_h:"Mercancía física: Shopify",rail_shop_p:"Las camisetas, la ropa y todo lo físico se vende en la tienda Shopify. Pagas en USD o en la moneda de tu país, y Lee lo recibe por Shopify/Stripe. Usa BABYPI10 para 10% de descuento.",
+  gcv_basic:"≈ 0.00001π a GCV (1π = $314,159)",gcv_super:"≈ 0.001π a GCV (1π = $314,159)",
+  gcv_tiers_note:"Precio de valor GCV: pagos Pi vienen con la billetera Mainnet; el precio de mercado es diferente. La mercancía física es aparte: compra ropa y camisetas en Shopify y paga en USD o en la moneda de tu país.",
  foot1:"Por LeeLowkey Zuniga",foot2:"En asociación con GCV Ambassador West Texas Region",foot3:"¿Nuevo en Pi? Únete con el código de invitación"
 };
 var EN={};
@@ -746,8 +858,8 @@ document.addEventListener("submit",function(e){
 },true);
 
 /* ---------- Nursery builder (preview) ---------- */
-DYN.locked_note={en:function(t){return t+" preview — this opens with "+(t==="super"?"Super Premium":"Premium")+". Purchases come with Pi payments; nothing is charged."},
- es:function(t){return "Vista previa "+(t==="super"?"Super Premium":"Premium")+" — se abre con ese plan. Las compras vienen con pagos Pi; no se cobra nada."}};
+DYN.locked_note={en:function(t){var n=t==="super"?"Super Premium":t==="forever"?"Forever Locked In":t==="basic"?"Basic":"Premium";return n+" preview — this opens with "+n+". In-app items pay in Pi at GCV pricing, coming with the Mainnet wallet; nothing is charged."},
+ es:function(t){var n=t==="super"?"Super Premium":t==="forever"?"Forever Locked In":t==="basic"?"Basic":"Premium";return "Vista previa "+n+" — se abre con ese plan. Los artículos en la app se pagan en Pi a precio GCV, viene con la billetera Mainnet; no se cobra nada."}};
 DYN.free_note={en:"Preview saved on this device. Purchases come with Pi payments; nothing is charged.",
  es:"Vista previa guardada en este dispositivo. Las compras vienen con pagos Pi; no se cobrará nada."};
 var scene=$("#room-scene"),cribEl=$("#room-crib");
@@ -774,12 +886,30 @@ $$("#toy-chips .chip").forEach(function(btn){btn.addEventListener("click",functi
  btn.setAttribute("aria-pressed",on?"true":"false");builderNote(btn.dataset.tier);
 })});
 
+
+/* Catalog: objects, colors, patterns (preview, saved on this device) */
+$$("#obj-chips .chip").forEach(function(btn){btn.addEventListener("click",function(){
+ var o=document.getElementById(btn.dataset.obj);var on=o.classList.toggle("on");
+ btn.setAttribute("aria-pressed",on?"true":"false");builderNote(btn.dataset.tier);
+})});
+function setAccent(hex){scene.style.setProperty("--accent",hex)}
+$$("#color-chips .chip").forEach(function(btn){btn.addEventListener("click",function(){
+ setAccent(btn.dataset.accent);pressOnly("#color-chips",btn);builderNote(null);
+})});
+function setPattern(cls){$("#pattern-layer").className=cls||""}
+$$("#pattern-chips .chip").forEach(function(btn){btn.addEventListener("click",function(){
+ setPattern(btn.dataset.pattern);pressOnly("#pattern-chips",btn);builderNote(btn.dataset.tier);
+})});
+
 /* Nursery choices saved on this device */
 function saveNursery(){
  var st={};
  [["style","#style-chips .chip","style"],["wp","#wp-chips .chip","wp"],["crib","#crib-chips .chip","crib"]]
  .forEach(function(cfg){$$(cfg[1]).forEach(function(c){if(c.getAttribute("aria-pressed")==="true")st[cfg[0]]=c.dataset[cfg[2]]})});
  st.toys=[];$$("#toy-chips .chip").forEach(function(c){if(c.getAttribute("aria-pressed")==="true")st.toys.push(c.dataset.toy)});
+ st.objects=[];$$("#obj-chips .chip").forEach(function(c){if(c.getAttribute("aria-pressed")==="true")st.objects.push(c.dataset.obj)});
+ $$("#color-chips .chip").forEach(function(c){if(c.getAttribute("aria-pressed")==="true")st.accent=c.dataset.accent});
+ $$("#pattern-chips .chip").forEach(function(c){if(c.getAttribute("aria-pressed")==="true")st.pattern=c.dataset.pattern});
  store.set("nursery",st);
 }
 document.addEventListener("click",function(e){
@@ -792,6 +922,10 @@ document.addEventListener("click",function(e){
  if(st.style)$$("#style-chips .chip").forEach(function(c){c.setAttribute("aria-pressed",c.dataset.style===st.style?"true":"false")});
  (st.toys||[]).forEach(function(id){var t=document.getElementById(id);if(t)t.classList.add("on")});
  $$("#toy-chips .chip").forEach(function(c){c.setAttribute("aria-pressed",(st.toys||[]).indexOf(c.dataset.toy)>-1?"true":"false")});
+ (st.objects||[]).forEach(function(id){var o=document.getElementById(id);if(o)o.classList.add("on")});
+ $$("#obj-chips .chip").forEach(function(c){c.setAttribute("aria-pressed",(st.objects||[]).indexOf(c.dataset.obj)>-1?"true":"false")});
+ if(st.accent){setAccent(st.accent);$$("#color-chips .chip").forEach(function(c){c.setAttribute("aria-pressed",c.dataset.accent===st.accent?"true":"false")})}
+ if(st.pattern!==undefined){setPattern(st.pattern);$$("#pattern-chips .chip").forEach(function(c){c.setAttribute("aria-pressed",c.dataset.pattern===st.pattern?"true":"false")})}
 })();
 
 /* Frames: on-device photo/video preview, never uploaded */
