@@ -157,6 +157,13 @@ button[disabled]{opacity:.6;cursor:wait}
 #obj-teddy{left:4%;bottom:88px}#obj-lamp{right:4%;bottom:96px}#obj-rug{left:50%;bottom:6px;transform:translateX(-50%)}
 #obj-rug svg{width:190px;height:34px}#obj-mobile2{left:38%;top:6px}#obj-chair{right:16%;bottom:22px}
 #obj-shelf{left:3%;top:118px}#obj-plant{right:3%;top:150px}#obj-projector{left:16%;bottom:20px}
+#toy-ball{left:42%;bottom:14px;color:var(--accent)}
+/* Sims-style drag preview */
+.draggable{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.draggable svg,.draggable .glyph{pointer-events:none}
+.draggable.dragging{cursor:grabbing;z-index:20!important;filter:drop-shadow(0 18px 18px rgba(0,0,0,.65));transition:none}
+.draggable.placed{transition:left .18s ease,top .18s ease}
+.room.dragging-active{outline:2px dashed rgba(232,196,118,.45);outline-offset:-8px}
 #pattern-layer{position:absolute;inset:0;pointer-events:none;opacity:.5;z-index:1}
 #pattern-layer.pat-dots{background-image:radial-gradient(circle,rgba(255,255,255,.55) 2px,transparent 3px);background-size:34px 34px}
 #pattern-layer.pat-stars{background-image:radial-gradient(circle,var(--accent) 1.6px,transparent 2.6px),radial-gradient(circle,rgba(255,255,255,.6) 1px,transparent 2px);background-size:46px 46px,30px 30px;background-position:0 0,14px 18px}
@@ -266,8 +273,9 @@ button[disabled]{opacity:.6;cursor:wait}
       </div>
       <div class="toy" id="toy-mobile"><span class="glyph">π ☾ ★</span><span data-i18n="toy_mobile">Pi mobile</span></div>
       <div class="toy" id="toy-star"><span class="glyph">★</span><span data-i18n="toy_star">Plush star</span></div>
-      <div class="toy" id="toy-blocks"><span class="glyph">A B π</span><span data-i18n="toy_blocks">Blocks</span></div>
+      <div class="toy on" id="toy-blocks"><span class="glyph">A B π</span><span data-i18n="toy_blocks">Blocks</span></div>
       <div class="toy" id="toy-heart"><span class="glyph">♥</span><span data-i18n="toy_heart">Heart pillow</span></div>
+      <div class="toy on" id="toy-ball"><svg viewBox="0 0 64 64" width="52" height="52" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" aria-hidden="true"><circle cx="32" cy="32" r="24"/><path d="M10 24 Q32 38 54 24 M10 42 Q32 28 54 42 M32 8 Q20 32 32 56"/></svg><span data-i18n="toy_ball">Baby ball</span></div>
       <div class="toy" id="toy-moon"><span class="glyph">☾</span><span data-i18n="toy_moon">Moon plush</span></div>
       <div id="pattern-layer" aria-hidden="true"></div>
       <div class="obj" id="obj-teddy"><svg viewBox="0 0 64 64" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="14" r="7"/><circle cx="46" cy="14" r="7"/><circle cx="32" cy="24" r="13"/><ellipse cx="32" cy="47" rx="14" ry="12"/><circle cx="27" cy="22" r="1.6" fill="var(--accent)"/><circle cx="37" cy="22" r="1.6" fill="var(--accent)"/></svg><span data-i18n="obj_teddy">Teddy bear</span></div>
@@ -280,6 +288,8 @@ button[disabled]{opacity:.6;cursor:wait}
       <div class="obj" id="obj-projector"><svg viewBox="0 0 64 64" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="18" y="34" width="28" height="20" rx="6"/><circle cx="32" cy="44" r="6"/><path d="M32 34 L18 12 M32 34 L32 8 M32 34 L47 13"/><path d="M18 8 l1 3 3 1 -3 1 -1 3 -1-3 -3-1 3-1Z M47 8 l1 3 3 1 -3 1 -1 3 -1-3 -3-1 3-1Z"/></svg><span data-i18n="obj_projector">Star projector</span></div>
       <div class="crib" id="room-crib"></div>
     </div>
+    <p class="note" data-i18n="drag_hint">Drag preview today: pick up the baby ball, toys, and objects and place them where you want in the room. Walk-around AR with glasses is coming with Super Premium and Forever Locked In.</p>
+    <p><button type="button" id="reset-room" data-i18n="reset_room">Reset room</button></p>
     <p class="note" id="builder-note" aria-live="polite" data-i18n="builder_note">Preview saved on this device. Purchases come with Pi payments; nothing is charged.</p>
     <div class="card builder" style="margin-top:16px">
       <h3 data-i18n="style_h">Room style</h3>
@@ -308,7 +318,8 @@ button[disabled]{opacity:.6;cursor:wait}
       <div class="chips" id="toy-chips">
         <button type="button" class="chip" data-toy="toy-star" aria-pressed="false" data-i18n="toy_star">Plush star</button>
         <button type="button" class="chip" data-toy="toy-moon" aria-pressed="false" data-i18n="toy_moon">Moon plush</button>
-        <button type="button" class="chip" data-toy="toy-blocks" aria-pressed="false" data-i18n="toy_blocks">Blocks</button>
+        <button type="button" class="chip" data-toy="toy-blocks" aria-pressed="true" data-i18n="toy_blocks">Blocks</button>
+        <button type="button" class="chip" data-toy="toy-ball" aria-pressed="true" data-i18n="toy_ball">Baby ball</button>
         <button type="button" class="chip" data-toy="toy-heart" aria-pressed="false" data-i18n="toy_heart">Heart pillow</button>
         <button type="button" class="chip" data-toy="toy-mobile" data-tier="premium" aria-pressed="false"><span data-i18n="toy_mobile">Pi mobile</span> <span class="badge soft">Premium</span></button>
       </div>
@@ -611,7 +622,7 @@ var ES={
   super_3:"Luces de aniversario, cada año",super_4:"Estilos, cunas y papel tapiz Super, y más mientras más tiempo te quedes",
   coming_soon:"Próximamente",super_note:"Solo vista previa: aún sin precio, no se cobrará nada.",
 
-  objects_h:"Objetos del cuarto",obj_teddy:"Osito de peluche",obj_lamp:"Lámpara luna",obj_rug:"Alfombra nube",obj_mobile:"Móvil de estrellas",obj_chair:"Mecedora",obj_shelf:"Repisa de recuerdos",obj_plant:"Planta del cielo",obj_projector:"Proyector de estrellas",
+  objects_h:"Objetos del cuarto",toy_ball:"Pelota del bebé",reset_room:"Restablecer cuarto",drag_hint:"Vista previa para arrastrar hoy: toma la pelota, los juguetes y los objetos y colócalos donde quieras en el cuarto. El AR para caminar con gafas viene con Super Premium y Forever Locked In.",obj_teddy:"Osito de peluche",obj_lamp:"Lámpara luna",obj_rug:"Alfombra nube",obj_mobile:"Móvil de estrellas",obj_chair:"Mecedora",obj_shelf:"Repisa de recuerdos",obj_plant:"Planta del cielo",obj_projector:"Proyector de estrellas",
   colors_h:"Colores del cuarto",color_gold:"Dorado suave",color_girl:"Rosa niña",color_boy:"Azul niño",color_neutral:"Piedra neutral",color_sage:"Salvia",color_lav:"Lavanda",
   patterns_h:"Patrones de papel tapiz",pat_none:"Ninguno",pat_dots:"Puntos",pat_stars:"Estrellas",pat_hearts:"Corazones",pat_waves:"Olas",pat_grid:"Formas",
   gcv_catalog:"Los artículos en la app se pagan en Pi a precio GCV (1π = $314,159), viene con la billetera Mainnet.",
@@ -707,6 +718,7 @@ $("#import-file").addEventListener("change",function(){
    }
   });
   store.set("memorials",savedMemorials);
+  if(data.nursery&&typeof data.nursery==="object")store.set("nursery",data.nursery);
   err.textContent=added?("Imported "+added+" memorial"+(added===1?"":"s")+", saved on this device. Reload to see them in the Chain of Light."):"No memorials found in that file.";
  }).catch(function(){err.textContent="That file could not be read as BabyPi memorial data."});
 });
@@ -910,22 +922,96 @@ function saveNursery(){
  st.objects=[];$$("#obj-chips .chip").forEach(function(c){if(c.getAttribute("aria-pressed")==="true")st.objects.push(c.dataset.obj)});
  $$("#color-chips .chip").forEach(function(c){if(c.getAttribute("aria-pressed")==="true")st.accent=c.dataset.accent});
  $$("#pattern-chips .chip").forEach(function(c){if(c.getAttribute("aria-pressed")==="true")st.pattern=c.dataset.pattern});
- store.set("nursery",st);
+ st.positions=roomPositions;store.set("nursery",st);
 }
 document.addEventListener("click",function(e){
  if(e.target.closest&&e.target.closest(".builder .chip"))setTimeout(saveNursery,0);
 });
+var roomPositions=(store.get("nursery",{})||{}).positions||{};
 (function restoreNursery(){
  var st=store.get("nursery",null);if(!st)return;
  if(st.wp){setWallpaper(st.wp);$$("#wp-chips .chip").forEach(function(c){c.setAttribute("aria-pressed",c.dataset.wp===st.wp?"true":"false")})}
  if(st.crib!==undefined){setCrib(st.crib);$$("#crib-chips .chip").forEach(function(c){c.setAttribute("aria-pressed",c.dataset.crib===st.crib?"true":"false")})}
  if(st.style)$$("#style-chips .chip").forEach(function(c){c.setAttribute("aria-pressed",c.dataset.style===st.style?"true":"false")});
- (st.toys||[]).forEach(function(id){var t=document.getElementById(id);if(t)t.classList.add("on")});
+ $$("#toy-chips .chip").forEach(function(c){var t=document.getElementById(c.dataset.toy);if(t)t.classList.toggle("on",(st.toys||[]).indexOf(c.dataset.toy)>-1)});
  $$("#toy-chips .chip").forEach(function(c){c.setAttribute("aria-pressed",(st.toys||[]).indexOf(c.dataset.toy)>-1?"true":"false")});
- (st.objects||[]).forEach(function(id){var o=document.getElementById(id);if(o)o.classList.add("on")});
+ $$("#obj-chips .chip").forEach(function(c){var o=document.getElementById(c.dataset.obj);if(o)o.classList.toggle("on",(st.objects||[]).indexOf(c.dataset.obj)>-1)});
  $$("#obj-chips .chip").forEach(function(c){c.setAttribute("aria-pressed",(st.objects||[]).indexOf(c.dataset.obj)>-1?"true":"false")});
  if(st.accent){setAccent(st.accent);$$("#color-chips .chip").forEach(function(c){c.setAttribute("aria-pressed",c.dataset.accent===st.accent?"true":"false")})}
  if(st.pattern!==undefined){setPattern(st.pattern);$$("#pattern-chips .chip").forEach(function(c){c.setAttribute("aria-pressed",c.dataset.pattern===st.pattern?"true":"false")})}
+})();
+
+
+/* Sims-style drag preview: pick up toys/objects, place them in the room */
+(function(){
+ var draggables=$$("#room-scene .toy, #room-scene .obj");
+ function applyPos(el,pos){
+  el.style.left=pos.x+"%";el.style.top=pos.y+"%";
+  el.style.right="auto";el.style.bottom="auto";el.style.transform="none";
+ }
+ draggables.forEach(function(el){
+  el.classList.add("draggable");
+  el.setAttribute("role","button");
+  el.setAttribute("tabindex","0");
+  el.setAttribute("aria-label",(el.textContent||"").trim()+" — drag to move");
+  if(roomPositions[el.id])applyPos(el,roomPositions[el.id]);
+  var start=null;
+  el.addEventListener("pointerdown",function(e){
+   if(!el.classList.contains("on"))return;
+   var sr=scene.getBoundingClientRect(),er=el.getBoundingClientRect();
+   start={id:e.pointerId,dx:e.clientX-er.left,dy:e.clientY-er.top,w:er.width,h:er.height};
+   el.style.left=((er.left-sr.left)/sr.width*100)+"%";el.style.top=((er.top-sr.top)/sr.height*100)+"%";
+   el.style.right="auto";el.style.bottom="auto";
+   el.setPointerCapture(e.pointerId);
+   el.classList.remove("placed");el.classList.add("dragging");
+   scene.classList.add("dragging-active");
+   el.style.transform="scale(1.1)";
+   e.preventDefault();
+  });
+  el.addEventListener("pointermove",function(e){
+   if(!start||e.pointerId!==start.id)return;
+   var sr=scene.getBoundingClientRect();
+   var x=e.clientX-sr.left-start.dx, y=e.clientY-sr.top-start.dy;
+   x=Math.max(0,Math.min(x,sr.width-start.w));
+   y=Math.max(0,Math.min(y,sr.height-start.h));
+   el.style.left=(x/sr.width*100)+"%";el.style.top=(y/sr.height*100)+"%";
+   el.style.right="auto";el.style.bottom="auto";
+  });
+  function end(e){
+   if(!start||e.pointerId!==start.id)return;
+   var sr=scene.getBoundingClientRect(),er=el.getBoundingClientRect();
+   /* soft snap to a 2% grid */
+   var x=Math.round((er.left-sr.left)/sr.width*100/2)*2;
+   var y=Math.round((er.top-sr.top)/sr.height*100/2)*2;
+   x=Math.max(0,Math.min(x,100-er.width/sr.width*100));
+   y=Math.max(0,Math.min(y,100-er.height/sr.height*100));
+   roomPositions[el.id]={x:x,y:y};
+   el.classList.add("placed");applyPos(el,roomPositions[el.id]);
+   el.classList.remove("dragging");scene.classList.remove("dragging-active");
+   start=null;saveNursery();
+  }
+  el.addEventListener("pointerup",end);
+  el.addEventListener("pointercancel",end);
+  /* keyboard: arrows nudge a focused object */
+  el.addEventListener("keydown",function(e){
+   var step=e.shiftKey?5:2,cur=roomPositions[el.id],sr=scene.getBoundingClientRect(),er=el.getBoundingClientRect();
+   if(!cur)cur={x:(er.left-sr.left)/sr.width*100,y:(er.top-sr.top)/sr.height*100};
+   if(e.key==="ArrowLeft")cur.x-=step;else if(e.key==="ArrowRight")cur.x+=step;
+   else if(e.key==="ArrowUp")cur.y-=step;else if(e.key==="ArrowDown")cur.y+=step;else return;
+   cur.x=Math.max(0,Math.min(cur.x,100-er.width/sr.width*100));
+   cur.y=Math.max(0,Math.min(cur.y,100-er.height/sr.height*100));
+   roomPositions[el.id]=cur;el.classList.add("placed");applyPos(el,cur);saveNursery();e.preventDefault();
+  });
+ });
+ var resetBtn=$("#reset-room");
+ if(resetBtn)resetBtn.addEventListener("click",function(){
+  roomPositions={};
+  draggables.forEach(function(el){
+   el.classList.remove("placed","dragging");
+   el.style.left="";el.style.top="";el.style.right="";el.style.bottom="";el.style.transform="";
+  });
+  saveNursery();builderNote(null);
+ });
 })();
 
 /* Frames: on-device photo/video preview, never uploaded */
