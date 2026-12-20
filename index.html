@@ -179,6 +179,24 @@ button[disabled]{opacity:.6;cursor:wait}
 .rails{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:16px}
 .rail{border:1px solid var(--line);border-radius:var(--radius);padding:16px;background:rgba(255,255,255,.04)}
 .rail h4{margin:0 0 6px;color:var(--gold2)}
+
+/* ---- Family Rooms / Room Transport / Worldwide ---- */
+.fam-art{height:110px;border-radius:14px;display:grid;place-items:center;margin-bottom:12px;position:relative;overflow:hidden}
+.fam-art .glyph{font-size:2.6rem;color:var(--gold2);text-shadow:0 0 22px rgba(232,196,118,.8)}
+.fam-baby{background:linear-gradient(180deg,#26306a,#12183a)}
+.fam-mom{background:linear-gradient(160deg,#4a3a4a,#241c30)}
+.fam-dad{background:linear-gradient(160deg,#33415e,#1c2438)}
+.fam-grand{background:linear-gradient(160deg,#3d4a3a,#20291e)}
+.fam-friend{background:linear-gradient(160deg,#4a4030,#2a2418)}
+.transport{position:relative;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:linear-gradient(180deg,#1b2450 0 62%,#12183a 62%);min-height:280px;display:grid;place-items:center;text-align:center}
+.transport img,.transport video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.transport .t-overlay{position:relative;z-index:2;pointer-events:none;text-shadow:0 2px 10px #000}
+.transport.has-media .t-empty{display:none}
+.transport .t-candle{display:none}
+.transport.has-media .t-candle{display:block}
+.world{border:1px solid var(--gold);border-radius:var(--radius);padding:26px 22px;text-align:center;background:radial-gradient(500px 220px at 50% 0,rgba(232,196,118,.18),rgba(255,255,255,.04));box-shadow:0 0 28px rgba(232,196,118,.18)}
+.world h2{margin-top:0}
+.world .langs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0}
 </style>
 </head>
 <body>
@@ -207,7 +225,7 @@ button[disabled]{opacity:.6;cursor:wait}
     <p class="small">By using BabyPi or signing in with Pi, you agree to our <a href="/terms.html">Terms of Service</a> and <a href="/privacy.html">Privacy Policy</a>.</p>
     <nav class="toc" aria-label="Sections">
       <a href="#memorials" data-i18n="nav1">Memorials</a><a href="#candles" data-i18n="nav2">Candle Grove</a>
-      <a href="#room" data-i18n="nav3">Baby's Room</a><a href="#circle" data-i18n="nav4">Remembrance Circle</a>
+      <a href="#room" data-i18n="nav3">Baby's Room</a><a href="#family" data-i18n="nav_family">Family Rooms</a><a href="#circle" data-i18n="nav4">Remembrance Circle</a>
       <a href="#chain" data-i18n="nav_chain">Chain of Light</a><a href="#ar" data-i18n="nav_ar">AR Preview</a><a href="#shop" data-i18n="nav5">Shop</a><a href="#premium">Premium</a><a href="#convert">Convert</a>
     </nav>
   </section>
@@ -374,6 +392,60 @@ button[disabled]{opacity:.6;cursor:wait}
   </section>
 
   <!-- Remembrance Circle -->
+
+  <!-- Family Rooms -->
+  <section id="family">
+    <h2 data-i18n="fam_h">Family Rooms</h2>
+    <p class="lede" data-i18n="fam_p">BabyPi starts with the babies, then grows with the whole family. Every room is a place to visit, fill with objects you choose, and remember them — and every memorial gets its own link in the Chain of Light, on the blockchain.</p>
+    <div class="grid">
+      <article class="card"><div class="fam-art fam-baby"><span class="glyph">☾</span></div>
+        <h3><span data-i18n="fam_baby">Baby's Room</span> <span class="badge" data-i18n="fam_live">Live now</span></h3>
+        <p class="small" data-i18n="fam_baby_p">The nursery above is live: design it, drag the toys, put their photo on the wall. Free to visit; Basic opens the full AR room.</p>
+        <p class="small" data-i18n="fam_chain">Their link in the Chain of Light connects to every light before them.</p>
+        <a class="btn btn-gold" href="#room" data-i18n="fam_baby_btn">Visit Baby's Room</a></article>
+      <article class="card"><div class="fam-art fam-mom"><span class="glyph">✿</span></div>
+        <h3><span data-i18n="fam_mom">Mom's Room</span> <span class="badge soft">Basic</span></h3>
+        <p class="small" data-i18n="fam_mom_p">A quiet room for Mom — her chair, her photos, her favorite things. Buy objects in Pi at GCV pricing to fill it the way she would have loved.</p>
+        <p class="small" data-i18n="fam_chain2">Her memorial gets its own link in the Chain of Light.</p>
+        <p><span class="badge soft" data-i18n="fam_later">Coming later — preview</span></p></article>
+      <article class="card"><div class="fam-art fam-dad"><span class="glyph">★</span></div>
+        <h3><span data-i18n="fam_dad">Dad's Room</span> <span class="badge soft">Basic</span></h3>
+        <p class="small" data-i18n="fam_dad_p">A room for Dad — his spot, his stories, family videos in the frames. Buy objects in Pi at GCV pricing and make it his.</p>
+        <p class="small" data-i18n="fam_chain3">His memorial gets its own link in the Chain of Light.</p>
+        <p><span class="badge soft" data-i18n="fam_later2">Coming later — preview</span></p></article>
+      <article class="card"><div class="fam-art fam-grand"><span class="glyph">♥</span></div>
+        <h3><span data-i18n="fam_grand">Grandparents' Room</span> <span class="badge soft">Super</span></h3>
+        <p class="small" data-i18n="fam_grand_p">Grandma and Grandpa together again — the porch, the kitchen table, generations of photos. Fill it with objects bought in Pi at GCV pricing.</p>
+        <p class="small" data-i18n="fam_chain4">Their memorials get their own links in the Chain of Light.</p>
+        <p><span class="badge soft" data-i18n="fam_later3">Coming later — preview</span></p></article>
+      <article class="card"><div class="fam-art fam-friend"><span class="glyph">π</span></div>
+        <h3><span data-i18n="fam_friend">Friend's Memorial Place</span> <span class="badge soft">Forever</span></h3>
+        <p class="small" data-i18n="fam_friend_p">For the friend you lost — a memorial place in AR at a spot that meant something, in your city or anywhere in the world.</p>
+        <p class="small" data-i18n="fam_chain5">Their memorial gets its own link in the Chain of Light.</p>
+        <p><span class="badge soft" data-i18n="fam_later4">Coming later — preview</span></p></article>
+    </div>
+    <p class="note" data-i18n="fam_note">Honest note: Baby's Room is live today. Mom's, Dad's, Grandparents', and Friend's rooms are previews coming later — nothing is charged, and object purchases open with Pi payments and the Mainnet wallet.</p>
+
+    <h3 data-i18n="trans_h" style="margin-top:30px">Room Transport</h3>
+    <p class="lede" data-i18n="trans_p">Upload a photo or video of their real room and see it here as the backdrop — a preview of transporting that room into AR, so you can walk it again from anywhere.</p>
+    <div class="transport" id="transport-box">
+      <img id="transport-img" alt="" hidden>
+      <video id="transport-video" playsinline muted loop hidden></video>
+      <div class="t-overlay">
+        <div class="t-candle"><div class="flame" style="opacity:1"></div><div class="wax"></div></div>
+        <p class="t-empty" data-i18n="trans_empty">Their room will appear here.</p>
+      </div>
+    </div>
+    <p class="small" id="transport-status" aria-live="polite" data-i18n="trans_status">Preview only — your photo or video stays on your device, never uploaded or stored.</p>
+    <div class="cta" style="justify-content:flex-start">
+      <button type="button" class="btn-gold" id="transport-choose" data-i18n="trans_choose">Choose room photo / video</button>
+      <button type="button" id="transport-clear" data-i18n="trans_clear" hidden>Clear preview</button>
+    </div>
+    <input type="file" id="transport-file" accept="image/*,video/*" hidden>
+    <p class="note" data-i18n="trans_note">Full Room Transport — rebuilding their room in AR — will cost a Pi amount to be determined, coming with the Mainnet wallet. No price yet, nothing charged.</p>
+  </section>
+
+
   <section id="circle">
     <h2 data-i18n="circle_h">Remembrance Circle</h2>
     <p class="lede" data-i18n="circle_p">Leave a few words for another parent who needs them tonight.</p>
@@ -534,6 +606,22 @@ button[disabled]{opacity:.6;cursor:wait}
       <p class="small" data-i18n="convert_note">Illustrative math only. No conversion happens here and no wallet is touched.</p>
     </div>
   </section>
+
+  <!-- Everybody, every country, every language -->
+  <section id="world">
+    <div class="world">
+      <p class="tag" data-i18n="world_tag">For everybody</p>
+      <h2 data-i18n="world_h">Every country. Every language.</h2>
+      <p class="lede" style="margin:auto" data-i18n="world_p">Grief speaks every language, so BabyPi will too. English and Spanish are live today, and more languages are coming. Wherever you are, your baby's light belongs in the chain.</p>
+      <div class="langs">
+        <span class="badge" data-i18n="world_en">English — live</span>
+        <span class="badge" data-i18n="world_es">Español — en vivo</span>
+        <span class="badge soft" data-i18n="world_more">More languages coming</span>
+      </div>
+      <p class="small" data-i18n="world_currency">In the app, items pay in Pi at GCV pricing, the same worldwide. Physical merch in Shopify pays in USD or your country's currency.</p>
+      <p><a class="btn btn-gold" href="https://babypii.myshopify.com" target="_blank" rel="noopener" data-i18n="shop_btn9">Shop BabyPi merch — BABYPI10</a></p>
+    </div>
+  </section>
 </main>
 
 <footer>
@@ -637,6 +725,29 @@ var ES={
   rail_shop_h:"Mercancía física: Shopify",rail_shop_p:"Las camisetas, la ropa y todo lo físico se vende en la tienda Shopify. Pagas en USD o en la moneda de tu país, y Lee lo recibe por Shopify/Stripe. Usa BABYPI10 para 10% de descuento.",
   gcv_basic:"≈ 0.00001π a GCV (1π = $314,159)",gcv_super:"≈ 0.001π a GCV (1π = $314,159)",
   gcv_tiers_note:"Precio de valor GCV: pagos Pi vienen con la billetera Mainnet; el precio de mercado es diferente. La mercancía física es aparte: compra ropa y camisetas en Shopify y paga en USD o en la moneda de tu país.",
+
+  nav_family:"Cuartos de la Familia",
+  fam_h:"Cuartos de la Familia",fam_p:"BabyPi empieza con los bebés y luego crece con toda la familia. Cada cuarto es un lugar para visitar, llenar con objetos que tú eliges y recordarlos; y cada memorial recibe su propio eslabón en la Cadena de Luz, en la cadena de bloques.",
+  fam_baby:"Cuarto del Bebé",fam_live:"En vivo ahora",fam_baby_p:"El cuarto de arriba está en vivo: diséñalo, arrastra los juguetes, pon su foto en la pared. Gratis para visitar; Basic abre el cuarto completo en AR.",
+  fam_chain:"Su eslabón en la Cadena de Luz se conecta con cada luz anterior.",fam_baby_btn:"Visitar el Cuarto del Bebé",
+  fam_mom:"Cuarto de Mamá",fam_mom_p:"Un cuarto tranquilo para Mamá: su silla, sus fotos, sus cosas favoritas. Compra objetos en Pi a precio GCV para llenarlo como a ella le hubiera gustado.",
+  fam_chain2:"Su memorial recibe su propio eslabón en la Cadena de Luz.",fam_later:"Viene después — vista previa",
+  fam_dad:"Cuarto de Papá",fam_dad_p:"Un cuarto para Papá: su lugar, sus historias, videos familiares en los marcos. Compra objetos en Pi a precio GCV y hazlo suyo.",
+  fam_chain3:"Su memorial recibe su propio eslabón en la Cadena de Luz.",fam_later2:"Viene después — vista previa",
+  fam_grand:"Cuarto de los Abuelos",fam_grand_p:"La abuela y el abuelo juntos otra vez: el porche, la mesa de la cocina, generaciones de fotos. Llénalo con objetos comprados en Pi a precio GCV.",
+  fam_chain4:"Sus memoriales reciben sus propios eslabones en la Cadena de Luz.",fam_later3:"Viene después — vista previa",
+  fam_friend:"Lugar Memorial del Amigo",fam_friend_p:"Para el amigo que perdiste: un lugar memorial en AR en un sitio que significaba algo, en tu ciudad o en cualquier parte del mundo.",
+  fam_chain5:"Su memorial recibe su propio eslabón en la Cadena de Luz.",fam_later4:"Viene después — vista previa",
+  fam_note:"Nota honesta: el Cuarto del Bebé está en vivo hoy. Los cuartos de Mamá, Papá, los Abuelos y el Amigo son vistas previas que vienen después; no se cobra nada y las compras de objetos se abren con pagos Pi y la billetera Mainnet.",
+  trans_h:"Transporte del Cuarto",trans_p:"Sube una foto o video de su cuarto real y míralo aquí como fondo: una vista previa de transportar ese cuarto a AR, para caminarlo otra vez desde cualquier lugar.",
+  trans_empty:"Su cuarto aparecerá aquí.",trans_status:"Solo vista previa: tu foto o video se queda en tu dispositivo, nunca se sube ni se guarda.",
+  trans_choose:"Elegir foto / video del cuarto",trans_clear:"Borrar vista previa",
+  trans_note:"El Transporte del Cuarto completo — reconstruir su cuarto en AR — costará una cantidad en Pi por determinar, viene con la billetera Mainnet. Aún sin precio, no se cobra nada.",
+  world_tag:"Para todos",world_h:"Cada país. Cada idioma.",
+  world_p:"El duelo habla todos los idiomas, así que BabyPi también. Inglés y español están en vivo hoy, y vienen más idiomas. Dondequiera que estés, la luz de tu bebé pertenece a la cadena.",
+  world_en:"English — live",world_es:"Español — en vivo",world_more:"Más idiomas en camino",
+  world_currency:"En la app, los artículos se pagan en Pi a precio GCV, igual en todo el mundo. La mercancía física en Shopify se paga en USD o en la moneda de tu país.",
+  shop_btn9:"Comprar mercancía BabyPi — BABYPI10",
  foot1:"Por LeeLowkey Zuniga",foot2:"En asociación con GCV Ambassador West Texas Region",foot3:"¿Nuevo en Pi? Únete con el código de invitación"
 };
 var EN={};
@@ -1112,6 +1223,36 @@ if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){
   navigator.serviceWorker.register("/sw.js").catch(function(){});
  });
 }
+
+/* ---------- Room Transport (on-device preview only) ---------- */
+DYN.trans_live={en:"Previewing their room on this device only — never uploaded or stored.",es:"Viendo su cuarto solo en este dispositivo, nunca se sube ni se guarda."};
+DYN.trans_cleared={en:"Preview cleared. Nothing was uploaded or stored.",es:"Vista borrada. Nada se subió ni se guardó."};
+var transportUrl=null;
+function clearTransport(msg){
+ if(transportUrl){URL.revokeObjectURL(transportUrl);transportUrl=null}
+ var img=$("#transport-img"),vid=$("#transport-video");
+ img.hidden=true;img.removeAttribute("src");
+ vid.pause();vid.hidden=true;vid.removeAttribute("src");vid.load();
+ $("#transport-box").classList.remove("has-media");
+ $("#transport-clear").hidden=true;
+ if(msg)$("#transport-status").textContent=msg;
+}
+$("#transport-choose").addEventListener("click",function(){$("#transport-file").click()});
+$("#transport-file").addEventListener("change",function(){
+ var f=this.files&&this.files[0];this.value="";if(!f)return;
+ clearTransport(null);
+ transportUrl=URL.createObjectURL(f);
+ if((f.type||"").indexOf("video")===0){
+  var vid=$("#transport-video");vid.src=transportUrl;vid.hidden=false;
+  vid.play().catch(function(){});
+ }else{
+  var img=$("#transport-img");img.src=transportUrl;img.hidden=false;
+ }
+ $("#transport-box").classList.add("has-media");
+ $("#transport-clear").hidden=false;
+ $("#transport-status").textContent=DYN.trans_live[lang];
+});
+$("#transport-clear").addEventListener("click",function(){clearTransport(DYN.trans_cleared[lang])});
 if(lang==="es")setLang("es");
 
 /* Re-render dynamic new sections on language switch */
