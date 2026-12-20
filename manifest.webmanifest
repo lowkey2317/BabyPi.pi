@@ -1,0 +1,16 @@
+{
+  "name": "BabyPi — Gone too soon or to the Moon",
+  "short_name": "BabyPi",
+  "description": "A free remembrance space for babies gone too soon: memorials, Chain of Light, Candle Grove, Baby's Room, and AR preview on Pi Network.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0b1026",
+  "theme_color": "#0b1026",
+  "lang": "en",
+  "icons": [
+    { "src": "/assets/favicon.png", "sizes": "any", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/babypi-logo.webp", "sizes": "any", "type": "image/webp", "purpose": "any" }
+  ]
+}

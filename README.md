@@ -85,3 +85,44 @@ Cloudflare.
 3. Premium wiring (Stripe test mode first; live mode is a separate decision).
 4. Testnet App-to-User flow → mainnet wallet application.
 5. Pi Next final submission due **Jan 5, 2027, 11:59 PM PT**.
+
+## Full app structure (Dec 20, 2026)
+
+- `index.html` — the app (gateway, memorials, Chain of Light, Candle Grove,
+  nursery builder + frames, AR preview, Remembrance Circle, Shop, tiers,
+  Convert, EN/ES, Pi sign-in). Memorials, candles, nursery choices, circle
+  notes, and language persist in `localStorage` ("saved on this device"),
+  with JSON export/import. Photos/videos/camera never leave the device.
+- `terms.html` / `privacy.html` — app-hosted Terms of Service and Privacy
+  Policy (effective Dec 20, 2026, EN + ES summary), alongside babypi.com.
+- `404.html`, `manifest.webmanifest`, `sw.js` (offline app shell, versioned
+  cache, API never cached), `robots.txt`, `sitemap.xml`, `_headers`
+  (security headers; CSP is report-only so Pi SDK/inline script cannot break).
+- `functions/api/health.js` + `functions/api/memorials.js` — Cloudflare
+  Pages Functions backend scaffold. Without a KV binding they return a
+  graceful "not connected" response and the app stays on-device.
+
+### Connect shared storage (Cloudflare KV, free) — owner/parent steps
+
+1. Cloudflare dashboard → Workers & Pages → KV → Create namespace:
+   name it `babypi-kv` (free tier is fine).
+2. Workers & Pages → the `babypi` Pages project → Settings → Bindings
+   (Functions) → Add binding → KV namespace.
+3. Variable name: `BABYPI_KV` — select the `babypi-kv` namespace. Save.
+4. Redeploy (push any commit, or Deployments → Retry deployment) so the
+   binding attaches. Bindings apply to new deployments.
+5. Verify: open `https://babypi.pages.dev/api/health` — it should show
+   `"kv":true`. The app then labels shared storage as connected and posts
+   new memorials to `/api/memorials` (on-device copy is always kept).
+6. Before public launch of shared writes, add Pi access-token verification
+   in `functions/api/memorials.js` (verify against Pi `/v2/me` server-side);
+   never trust a username sent by the browser.
+
+### Still owner/parent steps
+
+- Replace `validation-key.txt` placeholder with the real Pi validation key,
+  point the Pi Production frontend URL at the Pages deployment, run Pi URL
+  ownership verification, then retest sign-in in Pi Browser. Public link
+  stays https://babypiy9768.pinet.com.
+- Pi payments stay stubbed (`BabyPiPayments.live = false`) until the
+  Mainnet wallet + server approval/completion endpoints are ready.
