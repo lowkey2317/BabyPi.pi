@@ -58,6 +58,78 @@ label{font-weight:700;font-size:.92rem}
 footer{border-top:1px solid var(--line);margin-top:56px;padding:28px 16px 44px;text-align:center;color:var(--muted)}
 nav.toc{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:26px}
 nav.toc a{border:1px solid var(--line);border-radius:999px;padding:7px 13px;text-decoration:none;color:var(--ink);font-size:.9rem}
+
+/* ---- Chain of Light ---- */
+.chain{display:flex;flex-direction:column;gap:0;margin:22px 0}
+.chain-block{position:relative;text-align:left;width:100%;border-radius:var(--radius);padding:16px 18px;background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.03));border:1px solid var(--line);transition:box-shadow .35s,border-color .35s}
+.chain-block .cname{font-size:1.15rem;font-weight:800;color:var(--gold2)}
+.chain-block .hash{font-family:ui-monospace,Menlo,monospace;font-size:.78rem;color:var(--blue);word-break:break-all}
+.chain-block.invite{border-style:dashed;opacity:.92}
+.chain-block.lit{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 0 26px rgba(232,196,118,.45)}
+.chain-link{width:4px;height:34px;margin:0 auto;background:linear-gradient(180deg,var(--gold),rgba(232,196,118,.25));border-radius:2px;position:relative}
+.chain-link.lit{background:var(--gold);box-shadow:0 0 14px rgba(232,196,118,.9)}
+.chain-link:after{content:"π";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--bg2);color:var(--gold2);border:1px solid var(--line);border-radius:50%;width:22px;height:22px;display:grid;place-items:center;font-size:.8rem}
+.badge{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#241a05;background:var(--gold);border-radius:999px;padding:2px 9px;vertical-align:middle}
+.badge.soft{background:rgba(255,215,150,.16);color:var(--gold2);border:1px solid var(--line)}
+/* ---- AR / 3D ---- */
+.stage3d{perspective:900px;display:grid;place-items:center;padding:28px 0 10px;touch-action:none}
+.card3d{width:min(240px,68vw);aspect-ratio:1;position:relative;transform-style:preserve-3d;cursor:grab}
+.card3d:active{cursor:grabbing}
+.face{position:absolute;inset:0;border-radius:26px;border:1px solid var(--line);overflow:hidden;backface-visibility:hidden;background:var(--bg2);display:grid;place-items:center;text-align:center}
+.face img{width:100%;height:100%;object-fit:cover}
+.face.back{transform:rotateY(180deg);background:radial-gradient(circle at 50% 35%,#2a3568,var(--bg));padding:20px}
+.face.back .pi{font-size:4.2rem;color:var(--gold2);line-height:1}
+.ar-wrap{position:relative;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:#05070f;min-height:300px}
+.ar-wrap video{width:100%;height:340px;object-fit:cover;display:block;background:#05070f}
+.ar-overlay{position:absolute;inset:0;pointer-events:none;display:none}
+.ar-wrap.live .ar-overlay{display:block}
+.ar-candle{position:absolute;left:50%;bottom:12%;transform:translateX(-130%);text-align:center;animation:floaty 3.2s ease-in-out infinite}
+.ar-logo{position:absolute;left:50%;bottom:16%;transform:translateX(35%);width:92px;height:92px;border-radius:50%;border:2px solid var(--gold);object-fit:cover;box-shadow:0 0 34px rgba(232,196,118,.65);animation:floaty 3.8s ease-in-out infinite reverse}
+@keyframes floaty{0%,100%{margin-bottom:0}50%{margin-bottom:14px}}
+.ar-fallback{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:var(--muted)}
+.ar-wrap.live .ar-fallback{display:none}
+.teaser{position:relative;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);min-height:190px;background:linear-gradient(180deg,#26306a,#12183a)}
+.teaser .blurred{position:absolute;inset:0;filter:blur(7px) saturate(1.2);opacity:.85}
+.teaser .lockbox{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;background:rgba(11,16,38,.35)}
+/* ---- Tiers ---- */
+.tiers{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:20px}
+.tier ul{margin:10px 0;padding-left:20px;color:var(--muted)}
+.tier.featured{border-color:var(--gold);box-shadow:0 0 24px rgba(232,196,118,.25)}
+/* ---- Nursery builder ---- */
+.room{transition:background .5s}
+.room.wp-moon{background:linear-gradient(180deg,#1b2450 0 62%,#12183a 62%)}
+.room.wp-stars{background:radial-gradient(circle at 20% 20%,rgba(255,255,255,.35) 0 2px,transparent 3px),radial-gradient(circle at 75% 15%,rgba(255,255,255,.3) 0 2px,transparent 3px),radial-gradient(circle at 55% 40%,rgba(255,255,255,.25) 0 2px,transparent 3px),linear-gradient(180deg,#141c44 0 62%,#0e1434 62%)}
+.room.wp-clouds{background:radial-gradient(120px 46px at 18% 22%,rgba(255,255,255,.5),transparent 70%),radial-gradient(150px 54px at 78% 16%,rgba(255,255,255,.45),transparent 70%),linear-gradient(180deg,#7d94c9 0 62%,#4c5f96 62%)}
+.room.wp-garden{background:radial-gradient(90px 60px at 12% 58%,rgba(255,183,213,.55),transparent 70%),radial-gradient(110px 70px at 88% 55%,rgba(183,255,201,.45),transparent 70%),linear-gradient(180deg,#3d5a80 0 62%,#2c4a3e 62%)}
+.room.wp-sunrise{background:radial-gradient(circle at 50% 62%,rgba(255,205,120,.8),transparent 55%),linear-gradient(180deg,#5a4a86 0 62%,#33294f 62%)}
+.crib{transition:all .45s}
+.crib.crib-moon{border-color:var(--gold);border-radius:0 0 90px 90px;box-shadow:0 0 26px rgba(232,196,118,.4)}
+.crib.crib-cloud{border-color:#fff;border-width:10px;border-radius:0 0 60px 60px;background:radial-gradient(60px 26px at 25% 90%,#fff,transparent 70%),radial-gradient(70px 30px at 70% 90%,#fff,transparent 70%)}
+.crib.crib-royal{border-color:#c9a2ff;box-shadow:0 0 30px rgba(201,162,255,.55);background:repeating-linear-gradient(90deg,transparent 0 26px,rgba(201,162,255,.5) 26px 32px)}
+.frames{position:absolute;top:22px;left:18px;display:flex;gap:10px;z-index:3}
+.frame{width:64px;padding:0;background:none;border:none;text-align:center}
+.frame .ph{width:64px;height:78px;border:4px solid #d9c9a3;border-radius:8px;background:linear-gradient(160deg,rgba(255,255,255,.22),rgba(255,255,255,.05));display:grid;place-items:center;color:var(--gold2);font-size:1.3rem;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.frame .ph img,.frame .ph video{width:100%;height:100%;object-fit:cover}
+.frame span{display:block;font-size:.66rem;color:var(--ink);margin-top:4px;text-shadow:0 1px 4px #000}
+.toy{position:absolute;z-index:2;display:none;text-align:center;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
+.toy.on{display:block}
+.toy .glyph{font-size:2.1rem;line-height:1}
+.toy span{display:block;font-size:.66rem;color:var(--ink);text-shadow:0 1px 4px #000}
+#toy-star{left:7%;bottom:26px;color:#ffd66e}
+#toy-moon{right:8%;bottom:30px;color:#f7ead0}
+#toy-blocks{left:24%;bottom:18px;color:var(--gold2);font-weight:900;letter-spacing:.1em}
+#toy-heart{right:24%;bottom:20px;color:#ffb7d5}
+#toy-mobile{left:50%;top:8px;transform:translateX(-50%);color:var(--gold2)}
+#toy-mobile .glyph{animation:sway 3s ease-in-out infinite alternate;display:inline-block}
+@keyframes sway{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.chip{padding:8px 13px;font-size:.9rem}
+.chip[aria-pressed="true"]{background:var(--gold);color:#241a05;font-weight:800;border-color:var(--gold)}
+.builder h3{margin-top:18px}
+.modal{position:fixed;inset:0;z-index:60;background:rgba(5,7,15,.88);display:none;place-items:center;padding:18px}
+.modal.open{display:grid}
+.modal .box{max-width:560px;width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:var(--radius);padding:18px;text-align:center}
+.modal img,.modal video{width:100%;max-height:62vh;object-fit:contain;border:6px solid #d9c9a3;border-radius:10px;background:#000}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -86,7 +158,7 @@ nav.toc a{border:1px solid var(--line);border-radius:999px;padding:7px 13px;text
     <nav class="toc" aria-label="Sections">
       <a href="#memorials" data-i18n="nav1">Memorials</a><a href="#candles" data-i18n="nav2">Candle Grove</a>
       <a href="#room" data-i18n="nav3">Baby's Room</a><a href="#circle" data-i18n="nav4">Remembrance Circle</a>
-      <a href="#shop" data-i18n="nav5">Shop</a><a href="#premium">Premium</a><a href="#convert">Convert</a>
+      <a href="#chain" data-i18n="nav_chain">Chain of Light</a><a href="#ar" data-i18n="nav_ar">AR Preview</a><a href="#shop" data-i18n="nav5">Shop</a><a href="#premium">Premium</a><a href="#convert">Convert</a>
     </nav>
   </section>
 
@@ -108,6 +180,15 @@ nav.toc a{border:1px solid var(--line);border-radius:999px;padding:7px 13px;text
     </form>
   </section>
 
+
+  <!-- Chain of Light -->
+  <section id="chain">
+    <h2 data-i18n="chain_h">Chain of Light</h2>
+    <p class="lede" data-i18n="chain_p">Every baby who passes gets another link in the chain — connected to every light before them, forever. Each link carries the fingerprint of the one before it, the way a blockchain does, so no name can be lost or separated.</p>
+    <div class="chain" id="chain-list" aria-label="Chain of Light memorial links"></div>
+    <p class="note" data-i18n="chain_note">Preview: these fingerprints are made right here in your browser. Permanent anchoring on Pi comes with the Mainnet wallet — nothing is on-chain yet, and no transaction is made.</p>
+  </section>
+
   <!-- Candle Grove -->
   <section id="candles">
     <h2 data-i18n="candle_h">Candle Grove</h2>
@@ -116,16 +197,74 @@ nav.toc a{border:1px solid var(--line);border-radius:999px;padding:7px 13px;text
     <p class="note" id="candle-count" aria-live="polite"></p>
   </section>
 
-  <!-- Baby's Room -->
+  <!-- Baby's Room / nursery builder -->
   <section id="room">
     <h2 data-i18n="room_h">Baby's Room</h2>
     <p class="lede" data-i18n="room_p">A quiet room under the moon. Sit as long as you need. Free visitors see the room; Premium will open full AR visitation when it launches.</p>
-    <div class="room" aria-label="Illustrated baby's room under a crescent moon">
+    <p class="lede" data-i18n="builder_p">Design your baby's nursery: pick a room style, wallpaper, crib, and toys, and put their photo on the wall. Tap a frame to pick it up and look closer.</p>
+    <div class="room wp-moon" id="room-scene" aria-label="Illustrated baby's room under a crescent moon">
       <div class="moon"></div>
       <div class="star" style="top:40px;left:12%"></div><div class="star" style="top:80px;left:26%"></div>
       <div class="star" style="top:30px;left:55%"></div><div class="star" style="top:110px;left:70%"></div>
       <div class="star" style="top:60px;left:86%"></div>
-      <div class="crib"></div>
+      <div class="frames">
+        <button type="button" class="frame" data-frame="baby"><span class="ph" id="ph-baby">♥</span><span data-i18n="frame_baby">Baby</span></button>
+        <button type="button" class="frame" data-frame="family"><span class="ph" id="ph-family">✿</span><span data-i18n="frame_family">Family</span></button>
+        <button type="button" class="frame" data-frame="video"><span class="ph" id="ph-video">▶</span><span data-i18n="frame_video">Video</span></button>
+      </div>
+      <div class="toy" id="toy-mobile"><span class="glyph">π ☾ ★</span><span data-i18n="toy_mobile">Pi mobile</span></div>
+      <div class="toy" id="toy-star"><span class="glyph">★</span><span data-i18n="toy_star">Plush star</span></div>
+      <div class="toy" id="toy-blocks"><span class="glyph">A B π</span><span data-i18n="toy_blocks">Blocks</span></div>
+      <div class="toy" id="toy-heart"><span class="glyph">♥</span><span data-i18n="toy_heart">Heart pillow</span></div>
+      <div class="toy" id="toy-moon"><span class="glyph">☾</span><span data-i18n="toy_moon">Moon plush</span></div>
+      <div class="crib" id="room-crib"></div>
+    </div>
+    <p class="note" id="builder-note" aria-live="polite" data-i18n="builder_note">Preview only — your design lives in this visit. Purchases come with Pi payments; nothing is charged.</p>
+    <div class="card builder" style="margin-top:16px">
+      <h3 data-i18n="style_h">Room style</h3>
+      <div class="chips" id="style-chips">
+        <button type="button" class="chip" data-style="moonlight" aria-pressed="true" data-i18n="style_moon">Moonlight Nursery</button>
+        <button type="button" class="chip" data-style="starlight" aria-pressed="false" data-i18n="style_star">Starlight</button>
+        <button type="button" class="chip" data-style="cloud" aria-pressed="false" data-i18n="style_cloud">Cloud Dream</button>
+        <button type="button" class="chip" data-style="garden" data-tier="super" aria-pressed="false"><span data-i18n="style_garden">Garden Heaven</span> <span class="badge soft">Super</span></button>
+      </div>
+      <h3 data-i18n="wp_h">Wallpaper</h3>
+      <div class="chips" id="wp-chips">
+        <button type="button" class="chip" data-wp="wp-moon" aria-pressed="true" data-i18n="wp_moon">Moonlit</button>
+        <button type="button" class="chip" data-wp="wp-stars" aria-pressed="false" data-i18n="wp_stars">Stars</button>
+        <button type="button" class="chip" data-wp="wp-clouds" aria-pressed="false" data-i18n="wp_clouds">Clouds</button>
+        <button type="button" class="chip" data-wp="wp-garden" data-tier="premium" aria-pressed="false"><span data-i18n="wp_garden">Garden</span> <span class="badge soft">Premium</span></button>
+        <button type="button" class="chip" data-wp="wp-sunrise" data-tier="super" aria-pressed="false"><span data-i18n="wp_sunrise">Sunrise</span> <span class="badge soft">Super</span></button>
+      </div>
+      <h3 data-i18n="crib_h">Crib</h3>
+      <div class="chips" id="crib-chips">
+        <button type="button" class="chip" data-crib="" aria-pressed="true" data-i18n="crib_classic">Classic</button>
+        <button type="button" class="chip" data-crib="crib-moon" aria-pressed="false" data-i18n="crib_moon">Moon crib</button>
+        <button type="button" class="chip" data-crib="crib-cloud" data-tier="premium" aria-pressed="false"><span data-i18n="crib_cloud">Cloud crib</span> <span class="badge soft">Premium</span></button>
+        <button type="button" class="chip" data-crib="crib-royal" data-tier="super" aria-pressed="false"><span data-i18n="crib_royal">Royal crib</span> <span class="badge soft">Super</span></button>
+      </div>
+      <h3 data-i18n="toys_h">Toys</h3>
+      <div class="chips" id="toy-chips">
+        <button type="button" class="chip" data-toy="toy-star" aria-pressed="false" data-i18n="toy_star">Plush star</button>
+        <button type="button" class="chip" data-toy="toy-moon" aria-pressed="false" data-i18n="toy_moon">Moon plush</button>
+        <button type="button" class="chip" data-toy="toy-blocks" aria-pressed="false" data-i18n="toy_blocks">Blocks</button>
+        <button type="button" class="chip" data-toy="toy-heart" aria-pressed="false" data-i18n="toy_heart">Heart pillow</button>
+        <button type="button" class="chip" data-toy="toy-mobile" data-tier="premium" aria-pressed="false"><span data-i18n="toy_mobile">Pi mobile</span> <span class="badge soft">Premium</span></button>
+      </div>
+      <p class="small" data-i18n="frames_note">Photos and videos you put in frames stay on your device — they are previewed in this browser only, never uploaded or stored. Full walk-in AR, where you touch objects and pick frames off the wall, is coming with Premium and Super Premium.</p>
+    </div>
+    <input type="file" id="frame-file" accept="image/*" hidden>
+    <input type="file" id="frame-file-video" accept="video/*,image/*" hidden>
+    <div class="modal" id="frame-modal" role="dialog" aria-modal="true" aria-label="Picture frame">
+      <div class="box">
+        <h3 id="frame-title">Frame</h3>
+        <div id="frame-media"></div>
+        <p class="small" data-i18n="frame_device">On your device only — never uploaded.</p>
+        <div class="cta">
+          <button type="button" class="btn-gold" id="frame-choose" data-i18n="frame_choose">Choose photo / video</button>
+          <button type="button" id="frame-close" data-i18n="frame_close">Put it back</button>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -144,6 +283,46 @@ nav.toc a{border:1px solid var(--line);border-radius:999px;padding:7px 13px;text
     </form>
   </section>
 
+
+  <!-- AR Preview -->
+  <section id="ar">
+    <h2 data-i18n="ar_h">AR Preview</h2>
+    <p class="lede" data-i18n="ar_p">See BabyPi in your space. Basic 3D is free for everyone; the full AR Baby's Room opens with Premium.</p>
+    <div class="card">
+      <h3><span data-i18n="ar_3d_h">Basic 3D</span> <span class="badge" data-i18n="free_badge">Free</span></h3>
+      <div class="stage3d"><div class="card3d" id="card3d" role="img" aria-label="3D BabyPi logo — drag to spin">
+        <div class="face front"><img id="logo3d" alt="BabyPi logo"></div>
+        <div class="face back"><div><div class="pi">π</div><p data-i18n="ar_back">Gone too soon,<br>or to the Moon.</p></div></div>
+      </div></div>
+      <p class="small" style="text-align:center" data-i18n="ar_drag">Drag to spin it.</p>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <h3 data-i18n="ar_cam_h">Camera preview</h3>
+      <div class="ar-wrap" id="ar-wrap">
+        <video id="ar-video" playsinline muted></video>
+        <div class="ar-overlay">
+          <div class="ar-candle"><div class="flame" style="opacity:1"></div><div class="wax"></div></div>
+          <img class="ar-logo" id="ar-logo" alt="">
+        </div>
+        <div class="ar-fallback"><p data-i18n="ar_fallback">Your candle and BabyPi light will float here, in your room.</p></div>
+      </div>
+      <p class="small" id="ar-status" aria-live="polite" data-i18n="ar_status">Preview only — your camera stays on your device. Nothing is recorded or sent.</p>
+      <div class="cta" style="justify-content:flex-start">
+        <button type="button" class="btn-gold" id="ar-start" data-i18n="ar_start">Start camera preview</button>
+        <button type="button" id="ar-stop" data-i18n="ar_stop" hidden>Stop</button>
+      </div>
+    </div>
+    <div class="teaser" style="margin-top:16px">
+      <div class="blurred"><div class="moon"></div><div class="crib"></div></div>
+      <div class="lockbox"><div>
+        <p class="tag" data-i18n="ar_full_tag">Premium preview</p>
+        <h3 data-i18n="ar_full_h">Full AR Baby's Room</h3>
+        <p class="small" data-i18n="ar_full_p">Walk into the room, touch the toys, pick the frames off the wall. Coming with Premium — purchases open with Pi payments.</p>
+        <a class="btn btn-gold" href="#premium" data-i18n="ar_full_btn">See Premium</a>
+      </div></div>
+    </div>
+  </section>
+
   <!-- Shop -->
   <section id="shop">
     <h2 data-i18n="shop_h">BabyPi Shop</h2>
@@ -155,18 +334,46 @@ nav.toc a{border:1px solid var(--line);border-radius:999px;padding:7px 13px;text
     </div>
   </section>
 
-  <!-- Premium -->
+  <!-- Tiers / Premium -->
   <section id="premium">
-    <h2>BabyPi Premium</h2>
+    <h2 data-i18n="tiers_h">BabyPi Premium</h2>
     <p class="lede" data-i18n="prem_p">Premium will open full AR visitation in Baby's Room and permanent memorials. The free memorial space stays free, always.</p>
-    <div class="card">
-      <div class="toggle" role="group" aria-label="Payment method preview">
-        <button type="button" id="pay-card" aria-pressed="true">Card</button>
-        <button type="button" id="pay-pi" aria-pressed="false">Pi</button>
-      </div>
-      <p class="price">$3.14<span class="small" data-i18n="per_month"> / month</span></p>
-      <p class="small" id="premium-note" data-i18n="prem_note_card">Preview only — payments are not live yet. Nothing will be charged.</p>
-      <button type="button" id="premium-btn" data-i18n="prem_btn">Premium — coming soon</button>
+    <div class="tiers">
+      <article class="card tier">
+        <h3><span data-i18n="tier_free">Free</span> <span class="badge" data-i18n="free_badge">Free</span></h3>
+        <ul>
+          <li data-i18n="free_1">Memorial block and your link in the Chain of Light</li>
+          <li data-i18n="free_2">Candle Grove and Remembrance Circle</li>
+          <li data-i18n="free_3">Basic 3D and camera preview</li>
+          <li data-i18n="free_4">Nursery builder with free styles, cribs, and toys</li>
+        </ul>
+      </article>
+      <article class="card tier featured">
+        <h3>Premium</h3>
+        <ul>
+          <li data-i18n="prem_1">Full AR Baby's Room — walk in, touch, pick up frames</li>
+          <li data-i18n="prem_2">Premium memorial, wallpaper, crib, and toys</li>
+          <li data-i18n="prem_3">Everything in Free</li>
+        </ul>
+        <div class="toggle" role="group" aria-label="Payment method preview">
+          <button type="button" id="pay-card" aria-pressed="true">Card</button>
+          <button type="button" id="pay-pi" aria-pressed="false">Pi</button>
+        </div>
+        <p class="price">$3.14<span class="small" data-i18n="per_month"> / month</span></p>
+        <p class="small" id="premium-note" data-i18n="prem_note_card">Preview only — payments are not live yet. Nothing will be charged.</p>
+        <button type="button" id="premium-btn" data-i18n="prem_btn">Premium — coming soon</button>
+      </article>
+      <article class="card tier">
+        <h3>Super Premium</h3>
+        <ul>
+          <li data-i18n="super_1">Full AR heaven — the whole room and sky</li>
+          <li data-i18n="super_2">Permanent anchoring of your link on Pi</li>
+          <li data-i18n="super_3">Anniversary lights, every year</li>
+          <li data-i18n="super_4">Super styles, cribs, and wallpaper — and more the longer you stay</li>
+        </ul>
+        <p class="price" style="font-size:1.4rem" data-i18n="coming_soon">Coming soon</p>
+        <p class="small" data-i18n="super_note">Preview only — no price yet, nothing will be charged.</p>
+      </article>
     </div>
   </section>
 
@@ -220,6 +427,33 @@ var ES={
  convert_p:"Una vista previa de cómo las cantidades en Pi podrían traducirse para compras BabyPi. Ingresa tu propia tasa: BabyPi no fija ni promete ningún precio de Pi.",
  pi_amount:"Cantidad en Pi (π)",pi_rate:"Tu tasa (USD por 1 π)",
  convert_note:"Solo matemáticas ilustrativas. Aquí no ocurre ninguna conversión ni se toca ninguna billetera.",
+ nav_chain:"Cadena de Luz",nav_ar:"Vista previa AR",
+  chain_h:"Cadena de Luz",chain_p:"Cada bebé que se va recibe otro eslabón en la cadena, conectado para siempre con cada luz anterior. Cada eslabón lleva la huella del anterior, como una cadena de bloques, para que ningún nombre se pierda ni se separe.",
+  chain_note:"Vista previa: estas huellas se crean aquí en tu navegador. El anclaje permanente en Pi viene con la billetera Mainnet; aún nada está en la cadena y no se hace ninguna transacción.",
+  builder_p:"Diseña el cuarto de tu bebé: elige estilo, papel tapiz, cuna y juguetes, y pon su foto en la pared. Toca un marco para tomarlo y verlo de cerca.",
+  frame_baby:"Bebé",frame_family:"Familia",frame_video:"Video",
+  toy_mobile:"Móvil Pi",toy_star:"Estrella de peluche",toy_blocks:"Bloques",toy_heart:"Almohada corazón",toy_moon:"Luna de peluche",
+  builder_note:"Solo vista previa: tu diseño vive en esta visita. Las compras vienen con pagos Pi; no se cobra nada.",
+  style_h:"Estilo del cuarto",style_moon:"Cuarto Luz de Luna",style_star:"Luz de Estrellas",style_cloud:"Sueño de Nubes",style_garden:"Cielo Jardín",
+  wp_h:"Papel tapiz",wp_moon:"Luna",wp_stars:"Estrellas",wp_clouds:"Nubes",wp_garden:"Jardín",wp_sunrise:"Amanecer",
+  crib_h:"Cuna",crib_classic:"Clásica",crib_moon:"Cuna luna",crib_cloud:"Cuna nube",crib_royal:"Cuna real",
+  toys_h:"Juguetes",
+  frames_note:"Las fotos y videos en los marcos se quedan en tu dispositivo: solo se ven en este navegador, nunca se suben ni se guardan. El AR completo para entrar, tocar objetos y tomar marcos de la pared viene con Premium y Super Premium.",
+  frame_device:"Solo en tu dispositivo, nunca se sube.",frame_choose:"Elegir foto / video",frame_close:"Devolverlo",
+  ar_h:"Vista previa AR",ar_p:"Mira BabyPi en tu espacio. El 3D básico es gratis para todos; el Cuarto del Bebé completo en AR se abre con Premium.",
+  ar_3d_h:"3D básico",free_badge:"Gratis",ar_back:"Se fueron demasiado pronto,<br>o a la Luna.",ar_drag:"Arrastra para girarlo.",
+  ar_cam_h:"Vista previa con cámara",ar_fallback:"Tu vela y la luz BabyPi flotarán aquí, en tu cuarto.",
+  ar_status:"Solo vista previa: tu cámara se queda en tu dispositivo. Nada se graba ni se envía.",
+  ar_start:"Iniciar vista con cámara",ar_stop:"Detener",
+  ar_full_tag:"Vista previa Premium",ar_full_h:"Cuarto del Bebé completo en AR",
+  ar_full_p:"Entra al cuarto, toca los juguetes, toma los marcos de la pared. Viene con Premium; las compras se abren con pagos Pi.",
+  ar_full_btn:"Ver Premium",tiers_h:"BabyPi Premium",tier_free:"Gratis",
+  free_1:"Bloque memorial y tu eslabón en la Cadena de Luz",free_2:"Bosque de Velas y Círculo de Recuerdo",
+  free_3:"3D básico y vista con cámara",free_4:"Diseño del cuarto con estilos, cunas y juguetes gratis",
+  prem_1:"Cuarto del Bebé completo en AR: entra, toca, toma los marcos",prem_2:"Memorial, papel tapiz, cuna y juguetes Premium",prem_3:"Todo lo de Gratis",
+  super_1:"Cielo completo en AR: todo el cuarto y el cielo",super_2:"Anclaje permanente de tu eslabón en Pi",
+  super_3:"Luces de aniversario, cada año",super_4:"Estilos, cunas y papel tapiz Super, y más mientras más tiempo te quedes",
+  coming_soon:"Próximamente",super_note:"Solo vista previa: aún sin precio, no se cobrará nada.",
  foot1:"Por LeeLowkey Zuniga",foot2:"En asociación con GCV Ambassador West Texas Region",foot3:"¿Nuevo en Pi? Únete con el código de invitación"
 };
 var EN={};
@@ -339,6 +573,170 @@ piBtn.addEventListener("click",function(){
    piStatus.textContent=DYN.pi_failed[lang];piBtn.textContent=DYN.pi_try[lang];
  });
 });
+
+/* ---------- Chain of Light (preview fingerprints) ---------- */
+DYN.chain_invite={en:"Your baby's link",es:"El eslabón de tu bebé"};
+DYN.chain_invite_p={en:"A light added — this place in the chain is waiting for their name.",es:"Una luz agregada: este lugar en la cadena espera su nombre."};
+DYN.chain_anchor={en:"Anchored on Pi — coming with Mainnet wallet",es:"Anclado en Pi — viene con la billetera Mainnet"};
+DYN.chain_link={en:"Link",es:"Eslabón"};
+DYN.chain_prev={en:"previous",es:"anterior"};
+DYN.chain_genesis={en:"genesis — the first light",es:"génesis — la primera luz"};
+DYN.chain_added={en:"Added this visit",es:"Agregado en esta visita"};
+var chainData=[
+ {name:"Armanti",date:"2017-11-09",note:null},
+ {invite:true},{invite:true},{invite:true}
+];
+var chainHashes=[];
+function fallbackHash(str){var h1=0xdeadbeef,h2=0x41c6ce57;for(var i=0;i<str.length;i++){var c=str.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);var out="";var seed=(h2>>>0).toString(16)+(h1>>>0).toString(16);while(out.length<64)out+=seed;return Promise.resolve(out.slice(0,64))}
+function sha256(str){
+ if(window.crypto&&crypto.subtle&&window.TextEncoder){
+  return crypto.subtle.digest("SHA-256",new TextEncoder().encode(str)).then(function(buf){
+   return Array.prototype.map.call(new Uint8Array(buf),function(b){return ("0"+b.toString(16)).slice(-2)}).join("");
+  }).catch(function(){return fallbackHash(str)});
+ }
+ return fallbackHash(str);
+}
+function shortHash(h){return h?h.slice(0,10)+"…"+h.slice(-6):"…"}
+function renderChain(){
+ var list=$("#chain-list");list.innerHTML="";chainHashes=[];
+ var prev="0".repeat(64),chain=Promise.resolve();
+ chainData.forEach(function(item,idx){
+  chain=chain.then(function(){
+   var label=item.invite?DYN.chain_invite[lang]:item.name;
+   var date=item.date||"invitation";
+   return sha256((item.invite?"Your baby's link":label)+"|"+date+"|"+prev).then(function(hash){
+    if(idx>0){var link=document.createElement("div");link.className="chain-link";link.dataset.idx=idx;list.appendChild(link)}
+    var b=document.createElement("button");b.type="button";
+    b.className="chain-block"+(item.invite?" invite":"");b.dataset.idx=idx;
+    var prevTxt=idx===0?DYN.chain_genesis[lang]:(DYN.chain_prev[lang]+" "+shortHash(prev));
+    b.innerHTML='<div class="cname"></div><div class="hash"></div><div class="hash"></div><p class="small" style="margin:6px 0 0"></p><p class="small" style="margin:4px 0 0"><span class="badge soft"></span></p>';
+    b.children[0].textContent=DYN.chain_link[lang]+" #"+(idx+1)+" · "+label;
+    b.children[1].textContent="π "+shortHash(hash);
+    b.children[2].textContent="↳ "+prevTxt;
+    b.children[3].textContent=item.invite?DYN.chain_invite_p[lang]:(item.note||DYN.chain_added[lang]);
+    b.children[4].firstChild.textContent=DYN.chain_anchor[lang];
+    b.addEventListener("click",function(){
+     $$(".chain-block,.chain-link").forEach(function(el){el.classList.toggle("lit",parseInt(el.dataset.idx,10)<=idx)});
+    });
+    list.appendChild(b);
+    chainHashes[idx]=hash;prev=hash;
+   });
+  });
+ });
+ return chain;
+}
+renderChain();
+document.addEventListener("submit",function(e){
+ if(e.target&&e.target.id==="memorial-form"){
+  var name=$("#baby-name").value.trim();if(!name)return;
+  chainData.push({name:name,date:new Date().toISOString().slice(0,10),note:DYN.chain_added[lang]});
+  renderChain();
+ }
+},true);
+
+/* ---------- Nursery builder (preview) ---------- */
+DYN.locked_note={en:function(t){return t+" preview — this opens with "+(t==="super"?"Super Premium":"Premium")+". Purchases come with Pi payments; nothing is charged."},
+ es:function(t){return "Vista previa "+(t==="super"?"Super Premium":"Premium")+" — se abre con ese plan. Las compras vienen con pagos Pi; no se cobra nada."}};
+DYN.free_note={en:"Preview only — your design lives in this visit. Purchases come with Pi payments; nothing is charged.",
+ es:"Solo vista previa: tu diseño vive en esta visita. Las compras vienen con pagos Pi; no se cobrará nada."};
+var scene=$("#room-scene"),cribEl=$("#room-crib");
+function builderNote(tier){$("#builder-note").textContent=tier?DYN.locked_note[lang](tier):DYN.free_note[lang]}
+function pressOnly(container,btn){$$(container+" .chip").forEach(function(c){c.setAttribute("aria-pressed",c===btn?"true":"false")})}
+function setWallpaper(cls){scene.className="room "+cls}
+function setCrib(cls){cribEl.className="crib"+(cls?" "+cls:"")}
+$$("#wp-chips .chip").forEach(function(btn){btn.addEventListener("click",function(){
+ setWallpaper(btn.dataset.wp);pressOnly("#wp-chips",btn);builderNote(btn.dataset.tier);
+})});
+$$("#crib-chips .chip").forEach(function(btn){btn.addEventListener("click",function(){
+ setCrib(btn.dataset.crib);pressOnly("#crib-chips",btn);builderNote(btn.dataset.tier);
+})});
+var STYLES={moonlight:["wp-moon",""],starlight:["wp-stars","crib-moon"],cloud:["wp-clouds","crib-cloud"],garden:["wp-garden","crib-royal"]};
+$$("#style-chips .chip").forEach(function(btn){btn.addEventListener("click",function(){
+ var st=STYLES[btn.dataset.style];setWallpaper(st[0]);setCrib(st[1]);
+ pressOnly("#style-chips",btn);builderNote(btn.dataset.tier);
+ $$("#wp-chips .chip").forEach(function(c){c.setAttribute("aria-pressed",c.dataset.wp===st[0]?"true":"false")});
+ $$("#crib-chips .chip").forEach(function(c){c.setAttribute("aria-pressed",c.dataset.crib===st[1]?"true":"false")});
+})});
+$$("#toy-chips .chip").forEach(function(btn){btn.addEventListener("click",function(){
+ var toy=document.getElementById(btn.dataset.toy);
+ var on=toy.classList.toggle("on");
+ btn.setAttribute("aria-pressed",on?"true":"false");builderNote(btn.dataset.tier);
+})});
+
+/* Frames: on-device photo/video preview, never uploaded */
+DYN.frame_titles={baby:{en:"Baby's photo",es:"Foto del bebé"},family:{en:"Family photo",es:"Foto de familia"},video:{en:"Family video",es:"Video de familia"}};
+DYN.frame_empty={en:"This frame is waiting. Choose a photo or video from your device — it stays on your device.",es:"Este marco está esperando. Elige una foto o video de tu dispositivo: se queda en tu dispositivo."};
+var frameMedia={baby:null,family:null,video:null},currentFrame="baby";
+function showFrame(kind){
+ currentFrame=kind;
+ $("#frame-title").textContent=DYN.frame_titles[kind][lang];
+ var box=$("#frame-media");box.innerHTML="";
+ var m=frameMedia[kind];
+ if(m&&m.type.indexOf("video")===0){var v=document.createElement("video");v.src=m.url;v.controls=true;v.playsInline=true;box.appendChild(v)}
+ else if(m){var img=document.createElement("img");img.src=m.url;img.alt=DYN.frame_titles[kind][lang];box.appendChild(img)}
+ else{var p=document.createElement("p");p.className="small";p.textContent=DYN.frame_empty[lang];box.appendChild(p)}
+ $("#frame-modal").classList.add("open");
+}
+$$(".frame").forEach(function(btn){btn.addEventListener("click",function(){showFrame(btn.dataset.frame)})});
+$("#frame-close").addEventListener("click",function(){
+ var v=$("#frame-media video");if(v)v.pause();
+ $("#frame-modal").classList.remove("open");
+});
+$("#frame-modal").addEventListener("click",function(e){if(e.target===this)$("#frame-close").click()});
+$("#frame-choose").addEventListener("click",function(){
+ $(currentFrame==="video"?"#frame-file-video":"#frame-file").click();
+});
+function onFrameFile(input){
+ var f=input.files&&input.files[0];input.value="";if(!f)return;
+ if(frameMedia[currentFrame])URL.revokeObjectURL(frameMedia[currentFrame].url);
+ frameMedia[currentFrame]={url:URL.createObjectURL(f),type:f.type||""};
+ var ph=document.getElementById("ph-"+currentFrame);ph.innerHTML="";
+ if((f.type||"").indexOf("video")===0){var v=document.createElement("video");v.src=frameMedia[currentFrame].url;v.muted=true;v.playsInline=true;ph.appendChild(v)}
+ else{var img=document.createElement("img");img.src=frameMedia[currentFrame].url;img.alt="";ph.appendChild(img)}
+ showFrame(currentFrame);
+}
+$("#frame-file").addEventListener("change",function(){onFrameFile(this)});
+$("#frame-file-video").addEventListener("change",function(){onFrameFile(this)});
+
+/* ---------- Basic 3D + AR camera preview ---------- */
+var heroLogo=document.querySelector(".hero .logo");
+if(heroLogo){$("#logo3d").src=heroLogo.src;$("#ar-logo").src=heroLogo.src}
+var card3d=$("#card3d"),rotX=-8,rotY=18,dragging=false,lastX=0,lastY=0,idle=!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
+function applyRot(){card3d.style.transform="rotateX("+rotX+"deg) rotateY("+rotY+"deg)"}
+applyRot();
+(function spin(){if(idle&&!dragging){rotY+=0.35;applyRot()}requestAnimationFrame(spin)})();
+card3d.addEventListener("pointerdown",function(e){dragging=true;idle=false;lastX=e.clientX;lastY=e.clientY;card3d.setPointerCapture(e.pointerId)});
+card3d.addEventListener("pointermove",function(e){if(!dragging)return;rotY+=(e.clientX-lastX)*0.5;rotX-=(e.clientY-lastY)*0.4;rotX=Math.max(-55,Math.min(55,rotX));lastX=e.clientX;lastY=e.clientY;applyRot()});
+["pointerup","pointercancel"].forEach(function(ev){card3d.addEventListener(ev,function(){dragging=false})});
+
+DYN.ar_live={en:"Camera preview live — your candle and BabyPi light are in your room. Nothing is recorded or sent.",es:"Vista con cámara activa: tu vela y la luz BabyPi están en tu cuarto. Nada se graba ni se envía."};
+DYN.ar_denied={en:"Camera isn't available here — Pi Browser may block it. The Basic 3D above still works, and full AR comes with Premium.",es:"La cámara no está disponible aquí; Pi Browser puede bloquearla. El 3D básico de arriba sigue funcionando y el AR completo viene con Premium."};
+DYN.ar_stopped={en:"Preview stopped. Your camera stayed on your device.",es:"Vista detenida. Tu cámara se quedó en tu dispositivo."};
+var arStream=null;
+function stopAR(msg){
+ if(arStream){arStream.getTracks().forEach(function(t){t.stop()});arStream=null}
+ var v=$("#ar-video");v.pause();v.srcObject=null;
+ $("#ar-wrap").classList.remove("live");
+ $("#ar-start").hidden=false;$("#ar-stop").hidden=true;
+ if(msg)$("#ar-status").textContent=msg;
+}
+$("#ar-start").addEventListener("click",function(){
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){$("#ar-status").textContent=DYN.ar_denied[lang];return}
+ navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"},audio:false})
+ .then(function(stream){
+  arStream=stream;var v=$("#ar-video");v.srcObject=stream;
+  return v.play().then(function(){
+   $("#ar-wrap").classList.add("live");
+   $("#ar-start").hidden=true;$("#ar-stop").hidden=false;
+   $("#ar-status").textContent=DYN.ar_live[lang];
+  });
+ })
+ .catch(function(){stopAR(DYN.ar_denied[lang])});
+});
+$("#ar-stop").addEventListener("click",function(){stopAR(DYN.ar_stopped[lang])});
+
+/* Re-render dynamic new sections on language switch */
+$("#lang-btn").addEventListener("click",function(){renderChain();builderNote(null)});
 })();
 </script>
 </body>
