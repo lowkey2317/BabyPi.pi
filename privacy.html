@@ -25,10 +25,10 @@ main{max-width:760px;margin:auto;padding:32px 20px 64px}a{color:#f6e2ae}h1{font-
 <p>Clearing your browser or Pi Browser data can erase on-device saves. Use <em>Export my memorials</em> in the app to keep a JSON copy you control, and import it later or on another device.</p>
 
 <h2>Pi sign-in</h2>
-<p>If you sign in with Pi in Pi Browser, Pi shares your Pi username with the app so it can greet you. Server-side verification of that sign-in is being connected; until the app shows a verified state, treat sign-in as a preview. BabyPi never receives or asks for your Pi passphrase, seed phrase, password, or wallet keys. Your Pi account data is handled by Pi Network under its own privacy policy.</p>
+<p>If you sign in with Pi in Pi Browser, the app sends your Pi access token to BabyPi's server, which verifies it directly with Pi before showing a verified state. Only the Pi username and app-specific user ID that Pi returns are used, to greet you and to attach shared memorials or purchases to your account. The access token itself is not stored. BabyPi never receives or asks for your Pi passphrase, seed phrase, password, or wallet keys. Your Pi account data is handled by Pi Network under its own privacy policy.</p>
 
-<h2>Shared storage (not connected yet)</h2>
-<p>The app checks whether shared BabyPi storage is connected and labels the result in the memorial section. Until it says shared storage is connected, memorials are <strong>not</strong> sent to a BabyPi server. If shared storage is connected in the future, this policy will be updated and the app will label it before new memorials are sent. Chain of Light anchoring on the Pi blockchain, when it launches with the Mainnet wallet, will write a fingerprint (hash) on-chain; the app will explain that before you anchor anything.</p>
+<h2>Shared storage</h2>
+<p>The app checks whether shared BabyPi storage is connected and labels the result in the memorial section. Until it says shared storage is connected, memorials are <strong>not</strong> sent to a BabyPi server. When shared storage is connected, a new memorial is sent only if you are signed in with a verified Pi identity, and it is stored with your Pi username so other visitors can see who added it. Your on-device copy is always kept. Chain of Light anchoring on the Pi blockchain, when it launches with the Mainnet wallet, will write a fingerprint (hash) on-chain; the app will explain that before you anchor anything.</p>
 
 <h2>Shop and outside links</h2>
 <p>The shop link goes to the BabyPi Shopify store (babypii.myshopify.com); purchases there are handled by Shopify under its privacy policy. Links to Facebook, Instagram, Threads, and minepi.com go to those services under their own policies.</p>

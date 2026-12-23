@@ -28,13 +28,13 @@ deploy on **Cloudflare Pages Free**.
 - **Visit-only:** memorial blocks, candles, and circle notes live in the browser
   visit and clear on leave. Nothing is saved or sent anywhere. The UI says so.
   Permanent memorials need a database (planned: Supabase) — not wired yet.
-- **Pi sign-in is pending-verification only.** The page loads the Pi SDK
-  (`https://sdk.minepi.com/pi-sdk.js`) and calls `Pi.authenticate(['username'])`.
-  Static hosting has no server, so the result is shown as "verification pending"
-  with **no verified checkmark**. A verified state requires a server endpoint
-  (e.g. a Cloudflare Pages Function) that validates the access token against
-  Pi's `/v2/me` before trusting the username. Outside Pi Browser, sign-in shows
-  a graceful "open in Pi Browser" message.
+- **Pi sign-in verifies server-side (Dec 23, 2026).** The page loads the Pi
+  SDK and calls `Pi.authenticate(['username'])`, then sends the access token
+  to `POST /api/auth/verify` (Pages Function → Pi `/v2/me`). The verified
+  checkmark shows only on server success; otherwise it stays "verification
+  pending". Outside Pi Browser, sign-in shows a graceful "open in Pi
+  Browser" message. Live proof still needs Lee's Pi Browser retest after
+  the frontend cutover.
 - **Premium $3.14/month is a preview.** Card/Pi toggle is illustrative; no
   payment is taken and nothing is gated.
 - **Convert is a concept calculator.** The visitor enters their own rate;
@@ -79,8 +79,8 @@ Cloudflare.
 
 ## Next layers (after the app is live again)
 
-1. Server token verification (Pages Function → Pi `/v2/me`) for a true
-   verified sign-in state.
+1. ~~Server token verification~~ — done Dec 23, 2026 (see Mainnet-ready
+   build below); Pi Browser retest after cutover still pending.
 2. Database persistence (Supabase) for permanent memorials/candles.
 3. Premium wiring (Stripe test mode first; live mode is a separate decision).
 4. Testnet App-to-User flow → mainnet wallet application.
@@ -114,15 +114,109 @@ Cloudflare.
 5. Verify: open `https://babypi.pages.dev/api/health` — it should show
    `"kv":true`. The app then labels shared storage as connected and posts
    new memorials to `/api/memorials` (on-device copy is always kept).
-6. Before public launch of shared writes, add Pi access-token verification
-   in `functions/api/memorials.js` (verify against Pi `/v2/me` server-side);
-   never trust a username sent by the browser.
+6. ~~Add Pi access-token verification before shared writes~~ — done
+   Dec 23, 2026: writes require a server-verified Pi identity.
 
 ### Still owner/parent steps
 
-- Replace `validation-key.txt` placeholder with the real Pi validation key,
-  point the Pi Production frontend URL at the Pages deployment, run Pi URL
-  ownership verification, then retest sign-in in Pi Browser. Public link
-  stays https://babypiy9768.pinet.com.
-- Pi payments stay stubbed (`BabyPiPayments.live = false`) until the
-  Mainnet wallet + server approval/completion endpoints are ready.
+- Set env `PI_VALIDATION_KEY` (never commit the real key), point the Pi
+  Production frontend URL at the Pages deployment, run Pi URL ownership
+  verification, then retest sign-in in Pi Browser. Public link stays
+  https://babypiy9768.pinet.com. Full ordered runbook below.
+- Pi payments are wired but OFF (`PAYMENTS_LIVE=false` frontend + env)
+  until the Mainnet wallet, confirmed amounts/periods, and Lee's go-live.
+
+## Mainnet-ready build (Dec 23, 2026) — code done, go-live pending
+
+What the code now does (all guarded; nothing charges or pays out yet):
+
+- **Verified Pi sign-in:** frontend sends the Pi access token to
+  `POST /api/auth/verify`; the Pages Function verifies it against Pi
+  `GET /v2/me` server-side. The ✓ verified state and username come only
+  from Pi's response. Token kept in memory only, never stored/logged.
+- **Shared memorials protected:** `POST /api/memorials` requires a
+  server-verified Pi identity; owner uid/username come from Pi, reads
+  expose display fields only. Still 501 until `BABYPI_KV` is bound.
+- **U2A payments wired, OFF:** `POST /api/payments/approve`,
+  `/complete`, `/incomplete` validate direction/user/product/amount
+  against a server catalog (Basic 0.00001 Pi, Super Premium 0.001 Pi —
+  Lee's GCV model; billing periods still unconfirmed), record state in
+  KV before calling Pi, and grant entitlements exactly once after Pi
+  completion succeeds. They refuse with 501 until env
+  `PAYMENTS_LIVE=true` + `PI_NETWORK_API_KEY` + KV all exist. Frontend
+  `PAYMENTS_LIVE` in `index.html` must also be flipped at go-live, and
+  sign-in scopes must add `payments` (Pioneers re-authenticate).
+- **Testnet A2U wired, OFF:** hidden page `/testnet-a2u.html` (noindex,
+  not linked) + `POST /api/testnet-a2u`. 0.01 Test Pi, one per verified
+  uid, cap 10, KV state machine (created/submitted/completed), memo =
+  payment identifier, signed server-side (pure-JS Ed25519, no npm).
+  Refuses until `TESTNET_A2U_ENABLED=true` + `PI_TESTNET_API_KEY` +
+  `PI_TESTNET_WALLET_SEED` (fresh seed — a seed pasted in chat Dec 10 is
+  burned, never use it) + KV. Note: Pi docs say A2U is currently
+  Testnet-only; Mainnet micro-gifting waits for Pi to open it.
+- **Validation key without committing it:** `GET /validation-key.txt`
+  serves env `PI_VALIDATION_KEY` (owner-entered secret, no-store), or
+  the placeholder until then.
+- **Health:** `GET /api/health` reports readiness flags only
+  (`kv`, `authVerify`, `paymentsLive`, `testnetA2uEnabled`,
+  `validationKeyConfigured`) — never secret values.
+- **Tests:** `node tests/run-tests.mjs` (RFC 8032 signing vector,
+  StrKey, XDR shape, fake-token rejection, auth/payment/A2U guards).
+
+### Owner-only steps, in order (phone-friendly)
+
+Legend: **[Lee tap]** = only Lee can do it. **[Pi review]** = Pi decides.
+Everything not listed here is already built in code.
+
+1. **[Lee tap] Cloudflare KV:** dashboard → Workers & Pages → KV →
+   Create namespace `babypi-kv`. Then Pages project `babypi` →
+   Settings → Bindings → Add KV binding, variable name `BABYPI_KV`,
+   select `babypi-kv`, save, redeploy. Check `/api/health` shows
+   `"kv":true`.
+2. **[Lee tap] Cloudflare env vars** (Pages project → Settings →
+   Environment variables; add as secrets, Production):
+   `PI_VALIDATION_KEY` (from step 3), later `PI_NETWORK_API_KEY`,
+   `PI_TESTNET_API_KEY`, `PI_TESTNET_WALLET_SEED`. Leave
+   `PAYMENTS_LIVE=false` and `TESTNET_A2U_ENABLED=false` until the
+   matching test below. Never paste any of these into chat.
+3. **[Lee tap] Pi frontend cutover:** Pi Developers → Production BabyPi
+   → set frontend URL to the Cloudflare Pages address
+   (`https://babypi.pages.dev`, plumbing only — public link stays
+   https://babypiy9768.pinet.com). Pi shows a validation key: put it in
+   Cloudflare env `PI_VALIDATION_KEY` (step 2), redeploy, confirm
+   `/validation-key.txt` no longer says PLACEHOLDER, then run Pi URL
+   ownership validation until validated.
+4. **[Lee tap] Pi Browser retest:** open https://babypiy9768.pinet.com
+   in Pi Browser, tap Sign in with Pi, confirm it shows
+   "✓ Verified with Pi as Lowkey2317". Sign-in counts as working only
+   after this.
+5. **[Lee tap] Testnet A2U:** in Pi Developers open the **Testnet**
+   BabyPi app: confirm its app wallet (create a fresh wallet/seed if
+   the old seed is lost — save the seed yourself), generate its API
+   key, enter both in Cloudflare env (step 2), set
+   `TESTNET_A2U_ENABLED=true`, redeploy. Five unique Pi users (Lee +
+   4 others) each open `/testnet-a2u.html` in Pi Browser/Sandbox and
+   claim 0.01 Test Pi once. Then set `TESTNET_A2U_ENABLED=false`.
+6. **[Lee tap + Pi review] Mainnet wallet:** Pi Developers →
+   Production BabyPi → Settings → App wallets: apply for incoming
+   (U2A) and outgoing wallets. Pi reviews each application; the
+   Testnet A2U history from step 5 is the prerequisite. Activate the
+   multisig wallet yourself; save any seed yourself, never in chat.
+7. **[Lee tap] U2A go-live:** confirm Basic/Super amounts and billing
+   periods, generate the Production API key into Cloudflare env
+   `PI_NETWORK_API_KEY`, set `PAYMENTS_LIVE=true`, flip frontend
+   `PAYMENTS_LIVE` + add `payments` scope (code change), redeploy,
+   then one small real U2A purchase end-to-end in Pi Browser and
+   confirm it on the Pi Blockexplorer Mainnet account page for the
+   app wallet before announcing payments.
+8. **[Lee tap] Terms/privacy URLs:** Pi listing still points at
+   babypi.com terms/privacy (unreachable when checked Dec 23).
+   App-hosted copies live at `/terms.html` and `/privacy.html` behind
+   the PiNet link. Recommendation: after cutover, update the Pi
+   listing URLs to the app-hosted pages (or restore babypi.com) so
+   reviewers never hit a dead page.
+9. **[Lee tap] Listing + Pi Next:** Pi Next final submission due
+   **Jan 5, 2027, 11:59 PM PT** — registration (unconfirmed), demo
+   video ≤3 min, preview images, description. Ecosystem listing
+   submission is a separate **[Pi review]** after wallet + payments
+   are proven. Nothing here submits a listing automatically.

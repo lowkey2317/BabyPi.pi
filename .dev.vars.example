@@ -1,0 +1,8 @@
+# Names only — owner enters real values in Cloudflare Pages settings
+# (Settings -> Environment variables / Secrets). Never commit real values.
+PI_VALIDATION_KEY=
+PI_NETWORK_API_KEY=
+PAYMENTS_LIVE=false
+PI_TESTNET_API_KEY=
+PI_TESTNET_WALLET_SEED=
+TESTNET_A2U_ENABLED=false

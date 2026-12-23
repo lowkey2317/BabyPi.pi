@@ -656,7 +656,15 @@ fetch("/api/health",{headers:{"Accept":"application/json"}}).then(function(r){re
  }).catch(function(){setStorageStatus("Saved on this device only. Shared BabyPi storage is not connected yet, so nothing is sent anywhere.")});
 function syncMemorialToApi(m){
  if(!apiConnected)return;
- fetch("/api/memorials",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(m)})
+ var token=window.__babypiPiToken;
+ if(!token){
+  setStorageStatus("Saved on this device. Sign in with Pi to also save memorials to shared BabyPi storage.");
+  return;
+ }
+ fetch("/api/memorials",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},body:JSON.stringify(m)})
+  .then(function(r){
+   if(r.ok)setStorageStatus("Saved on this device and to shared BabyPi storage under your verified Pi identity.");
+  })
   .catch(function(){/* on-device copy remains the source of truth */});
 }
 
@@ -764,8 +772,10 @@ var DYN={
  pi_outside:{en:"Open BabyPi in Pi Browser to sign in with Pi.",
              es:"Abre BabyPi en Pi Browser para iniciar sesión con Pi."},
  pi_connecting:{en:"Connecting to Pi…",es:"Conectando con Pi…"},
- pi_pending:{en:function(u){return "Signed in as "+u+" — verification pending (server check not connected yet)."},
-             es:function(u){return "Sesión como "+u+" — verificación pendiente (revisión del servidor aún no conectada)."}},
+ pi_pending:{en:function(u){return "Signed in as "+u+" — verification pending (server check did not confirm yet)."},
+             es:function(u){return "Sesión como "+u+" — verificación pendiente (el servidor aún no confirmó)."}},
+ pi_verified:{en:function(u){return "✓ Verified with Pi as "+u+"."},
+              es:function(u){return "✓ Verificado con Pi como "+u+"."}},
  pi_failed:{en:"Sign-in didn't finish. Tap Sign in with Pi to try again.",
             es:"El inicio de sesión no terminó. Toca Iniciar sesión con Pi para intentarlo de nuevo."},
  pi_try:{en:"Try again",es:"Intentar de nuevo"}
@@ -890,11 +900,22 @@ $("#pi-amount").addEventListener("input",convert);
 $("#pi-rate").addEventListener("input",convert);
 
 /* ---------- Pi sign-in ----------
-   Static hosting has no server yet, so a Pi.authenticate() result is shown as
-   PENDING verification only. A verified state (checkmark) must wait for a
-   server endpoint that validates the access token against Pi /v2/me. */
+   Pi.authenticate() alone proves nothing: the access token is sent to
+   /api/auth/verify, which checks it against Pi /v2/me server-side. The
+   verified checkmark and username come only from that server response.
+   The token is kept in memory for this visit only, never stored. */
 var piBtn=$("#pi-btn"),piStatus=$("#pi-status"),piBusy=false;
-function onIncompletePaymentFound(payment){/* No payments are taken in this build. */}
+window.__babypiPiToken=null;
+window.__babypiVerifiedUser=null;
+function onIncompletePaymentFound(payment){
+ /* Forward interrupted payments to the server reconciler when we hold a
+    token; the endpoint stays guarded off until payments go live. */
+ var id=payment&&(payment.identifier||payment.paymentId);
+ if(!id||!window.__babypiPiToken)return;
+ fetch("/api/payments/incomplete",{method:"POST",
+  headers:{"Content-Type":"application/json","Authorization":"Bearer "+window.__babypiPiToken},
+  body:JSON.stringify({paymentId:id})}).catch(function(){});
+}
 if(window.Pi&&typeof Pi.init==="function"){
  try{Pi.init({version:"2.0",sandbox:false})}catch(e){}
 }
@@ -910,10 +931,25 @@ piBtn.addEventListener("click",function(){
    piStatus.textContent=DYN.pi_failed[lang];piBtn.textContent=DYN.pi_try[lang];
  },15000);
  Pi.authenticate(["username"],onIncompletePaymentFound).then(function(auth){
-   if(settled)return;settled=true;clearTimeout(timer);piBusy=false;piBtn.disabled=false;
-   var u=(auth&&auth.user&&auth.user.username)?auth.user.username:"Pioneer";
-   piStatus.textContent=DYN.pi_pending[lang](u);
-   piBtn.textContent=u;
+   var browserName=(auth&&auth.user&&auth.user.username)?auth.user.username:"Pioneer";
+   var token=auth&&auth.accessToken;
+   if(!token)throw new Error("no_token");
+   return fetch("/api/auth/verify",{method:"POST",
+     headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},
+     body:"{}"})
+    .then(function(r){return r.json().catch(function(){return null}).then(function(d){return {ok:r.ok,data:d}})})
+    .then(function(res){
+     if(settled)return;settled=true;clearTimeout(timer);piBusy=false;piBtn.disabled=false;
+     if(res.ok&&res.data&&res.data.verified&&res.data.user){
+      window.__babypiPiToken=token;
+      window.__babypiVerifiedUser=res.data.user;
+      piStatus.textContent=DYN.pi_verified[lang](res.data.user.username);
+      piBtn.textContent="✓ "+res.data.user.username;
+     }else{
+      piStatus.textContent=DYN.pi_pending[lang](browserName);
+      piBtn.textContent=browserName;
+     }
+    });
  }).catch(function(){
    if(settled)return;settled=true;clearTimeout(timer);piBusy=false;piBtn.disabled=false;
    piStatus.textContent=DYN.pi_failed[lang];piBtn.textContent=DYN.pi_try[lang];
@@ -1200,19 +1236,51 @@ $("#ar-start").addEventListener("click",function(){
 });
 $("#ar-stop").addEventListener("click",function(){stopAR(DYN.ar_stopped[lang])});
 
-/* ---------- Pi payments: ready, NOT live ----------
-   Guarded stub. PAYMENTS_LIVE stays false until the Mainnet wallet,
-   server approval/completion endpoints, and Lee's go-live are done.
-   Nothing here can charge anyone. */
+/* ---------- Pi payments: wired, NOT live ----------
+   PAYMENTS_LIVE stays false until the Mainnet wallet exists, Lee confirms
+   amounts/billing periods, the server env is set, and he gives go-live.
+   The server re-validates product/amount/user before approving or
+   completing; entitlements grant only after server completion succeeds.
+   At go-live, sign-in scopes must add "payments" (and "wallet_address"
+   if A2U micro-gifting launches) and Pioneers re-authenticate. */
 var PAYMENTS_LIVE=false;
+var PAYMENT_CATALOG={
+ "basic-plan":{amount:0.00001,memo:"BabyPi Basic plan"},
+ "super-premium":{amount:0.001,memo:"BabyPi Super Premium"}
+};
+function paymentServerCall(path,payload){
+ return fetch(path,{method:"POST",
+  headers:{"Content-Type":"application/json","Authorization":"Bearer "+window.__babypiPiToken},
+  body:JSON.stringify(payload)}).then(function(r){
+   return r.json().catch(function(){return null}).then(function(d){
+    if(!r.ok||!d||!d.ok)throw new Error((d&&d.error)||"payment_server_error");
+    return d;
+   });
+  });
+}
 window.BabyPiPayments={
  live:PAYMENTS_LIVE,
- createPayment:function(){
-  if(!PAYMENTS_LIVE||!window.Pi||typeof Pi.createPayment!=="function"){
+ createPayment:function(productId){
+  var product=PAYMENT_CATALOG[productId];
+  if(!PAYMENTS_LIVE||!product||!window.Pi||typeof Pi.createPayment!=="function"||!window.__babypiPiToken){
    updatePremiumNote();
    return Promise.reject(new Error("BabyPi payments are not live yet. Nothing was charged."));
   }
-  return Pi.createPayment.apply(Pi,arguments);
+  return new Promise(function(resolve,reject){
+   Pi.createPayment(
+    {amount:product.amount,memo:product.memo,metadata:{productId:productId}},
+    {
+     onReadyForServerApproval:function(paymentId){
+      paymentServerCall("/api/payments/approve",{paymentId:paymentId}).catch(reject);
+     },
+     onReadyForServerCompletion:function(paymentId,txid){
+      paymentServerCall("/api/payments/complete",{paymentId:paymentId,txid:txid})
+       .then(resolve).catch(reject);
+     },
+     onCancel:function(){reject(new Error("Payment cancelled. Nothing was charged."))},
+     onError:function(error){reject(error||new Error("Payment error."))}
+    });
+  });
  }
 };
 

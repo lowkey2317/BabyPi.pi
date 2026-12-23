@@ -1,7 +1,7 @@
 /* BabyPi service worker — offline app shell.
    Versioned cache; API responses are never cached. Registration is guarded
    in index.html so Pi Browser environments without SW support skip it. */
-const CACHE = "babypi-shell-v1";
+const CACHE = "babypi-shell-v2";
 const SHELL = ["/", "/index.html", "/terms.html", "/privacy.html",
   "/manifest.webmanifest", "/assets/favicon.png", "/assets/babypi-logo.webp"];
 self.addEventListener("install", (event) => {
@@ -14,7 +14,7 @@ self.addEventListener("activate", (event) => {
 });
 self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
-  if (event.request.method !== "GET" || url.pathname.startsWith("/api/")) return;
+  if (event.request.method !== "GET" || url.pathname.startsWith("/api/") || url.pathname === "/validation-key.txt" || url.pathname === "/testnet-a2u.html") return;
   if (url.origin !== self.location.origin) return; // Pi SDK etc. go to network
   event.respondWith(
     fetch(event.request).then((res) => {
