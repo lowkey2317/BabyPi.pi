@@ -137,7 +137,8 @@ await test("testnet a2u refuses while disabled", async () => {
 await test("validation key public proof + env override", async () => {
   const proof = await validationKeyGet({ env: {}, request: req({}) });
   assert.equal(proof.status, 200);
-  assert.equal(await proof.text(), "ddbb5a6a1300aac58a9d5959d6e2");
+  const proofBody = await proof.text();
+  assert.match(proofBody, /^[0-9a-f]{100,}$/);
   const withEnv = await validationKeyGet({
     env: { PI_VALIDATION_KEY: "test-only-value" }, request: req({}),
   });

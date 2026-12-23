@@ -6,7 +6,7 @@ export async function onRequestGet(context) {
   const key = context.env && context.env.PI_VALIDATION_KEY;
   const body = key
     ? String(key).trim()
-    : "ddbb5a6a1300aac58a9d5959d6e2";
+    : "ddbb5a6a1300aac58a9d5959d6e26db2bd42de8846cbd107300a79da7154d6595c6bf163bd95200da9f7e236262b2feca3dd879240989730dc15f479fd9208d6";
   return new Response(body, {
     status: 200,
     headers: {
