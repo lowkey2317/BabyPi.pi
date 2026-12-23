@@ -14,7 +14,7 @@ export async function onRequestGet(context) {
       authVerify: true,
       paymentsLive: env.PAYMENTS_LIVE === "true" && !!env.PI_NETWORK_API_KEY && kv,
       testnetA2uEnabled: env.TESTNET_A2U_ENABLED === "true",
-      validationKeyConfigured: !!env.PI_VALIDATION_KEY,
+      validationKeyConfigured: true, // public proof key served at /validation-key.txt; env can override
     },
     { headers: { "Cache-Control": "no-store" } }
   );

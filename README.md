@@ -21,7 +21,7 @@ deploy on **Cloudflare Pages Free**.
 | `index.html` | The whole app: gateway, memorials, Candle Grove, Baby's Room, Remembrance Circle, Shop, Premium $3.14 preview, Convert concept, EN/ES toggle, Pi sign-in UI |
 | `assets/babypi-logo.webp` | Corrected 3D BabyPi logo, web-sized |
 | `assets/favicon.png` | Favicon |
-| `validation-key.txt` | **Placeholder** — replace with the real Pi validation key during cutover (below) |
+| `validation-key.txt` | Pi domain-ownership public proof key (served at `/validation-key.txt`) |
 
 ## Honest limits of this build
 
@@ -119,9 +119,10 @@ Cloudflare.
 
 ### Still owner/parent steps
 
-- Set env `PI_VALIDATION_KEY` (never commit the real key), point the Pi
-  Production frontend URL at the Pages deployment, run Pi URL ownership
-  verification, then retest sign-in in Pi Browser. Public link stays
+- Pi Production frontend URL points at the Pages deployment and the
+  public validation proof is served; run Pi URL ownership verification,
+  then retest sign-in in Pi Browser. Env `PI_VALIDATION_KEY` can override
+  the proof if Pi reissues it. Public link stays
   https://babypiy9768.pinet.com. Full ordered runbook below.
 - Pi payments are wired but OFF (`PAYMENTS_LIVE=false` frontend + env)
   until the Mainnet wallet, confirmed amounts/periods, and Lee's go-live.
@@ -154,9 +155,9 @@ What the code now does (all guarded; nothing charges or pays out yet):
   `PI_TESTNET_WALLET_SEED` (fresh seed — a seed pasted in chat Dec 10 is
   burned, never use it) + KV. Note: Pi docs say A2U is currently
   Testnet-only; Mainnet micro-gifting waits for Pi to open it.
-- **Validation key without committing it:** `GET /validation-key.txt`
-  serves env `PI_VALIDATION_KEY` (owner-entered secret, no-store), or
-  the placeholder until then.
+- **Validation key:** `GET /validation-key.txt` serves the Pi
+  domain-ownership public proof (no-store); env `PI_VALIDATION_KEY`
+  overrides it if Pi reissues a key.
 - **Health:** `GET /api/health` reports readiness flags only
   (`kv`, `authVerify`, `paymentsLive`, `testnetA2uEnabled`,
   `validationKeyConfigured`) — never secret values.

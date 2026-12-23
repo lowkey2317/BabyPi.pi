@@ -134,10 +134,10 @@ await test("testnet a2u refuses while disabled", async () => {
   assert.equal(data.error, "testnet_a2u_disabled");
 });
 
-await test("validation key placeholder + env serving", async () => {
-  const placeholder = await validationKeyGet({ env: {}, request: req({}) });
-  assert.equal(placeholder.status, 200);
-  assert.match(await placeholder.text(), /PLACEHOLDER/);
+await test("validation key public proof + env override", async () => {
+  const proof = await validationKeyGet({ env: {}, request: req({}) });
+  assert.equal(proof.status, 200);
+  assert.equal(await proof.text(), "ddbb5a6a1300aac58a9d5959d6e2");
   const withEnv = await validationKeyGet({
     env: { PI_VALIDATION_KEY: "test-only-value" }, request: req({}),
   });
